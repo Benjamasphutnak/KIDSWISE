@@ -100,3 +100,66 @@ body[data-page="storybook"] .kw-page{width:100%;min-height:100svh;overflow:visib
  .story-question-choices{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.story-book-emoji{animation:none}}
+
+
+/* KIDWISE Story Land visual refresh – page-specific styles */
+.story-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;margin:0 0 2px}
+.story-brand-mark{display:grid;place-items:center;width:48px;height:48px;border:3px solid #fff;border-radius:17px;background:linear-gradient(145deg,#baf3df,#ffe68e);box-shadow:0 4px 0 #d4eadd;color:#f29a25;font:700 35px Mitr,sans-serif;text-shadow:2px 2px #fff}
+.story-brand>div{display:flex;flex-direction:column;gap:0}
+.story-brand strong{font:700 25px Mitr,sans-serif;letter-spacing:.5px;color:#087854;line-height:1.1}
+.story-brand small{font:11px Prompt,sans-serif;color:#739283}
+.story-brand-spark{margin-left:auto;color:#ffc34b;font-size:34px;text-shadow:0 3px 0 #fff0bf}
+.story-top h1{font-size:clamp(23px,5.4vw,34px);line-height:1.25}
+.story-hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:clamp(320px,90vw,510px);padding:20px 16px 18px 20px;border-radius:30px;background:linear-gradient(150deg,#7de2f5 0%,#c7f8e5 44%,#fff0b8 100%);box-shadow:inset 0 3px 0 #fff,0 8px 0 #cdebd9,0 17px 25px rgba(79,145,111,.12)}
+.story-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 85% 22%,#fff 0 4%,transparent 4.5%),radial-gradient(circle at 12% 80%,#fff7c8 0 3%,transparent 3.5%),linear-gradient(180deg,transparent 63%,#8de68b 63%,#62d17c 100%);opacity:.9}
+.story-hero-copy{align-self:center}
+.story-hero-kicker{font-size:10px;padding:7px 12px;letter-spacing:1.2px}
+.story-hero h2{font-size:clamp(24px,5.3vw,36px);line-height:1.17;margin:12px 0 10px;text-shadow:0 2px #fff,1px 3px #fff}
+.story-hero h2 em{font-style:normal;color:#f18a24;text-shadow:0 2px #fff,1px 3px #fff}
+.story-hero p{font-size:clamp(12px,2.8vw,15px);line-height:1.75;color:#376e56}
+.story-hero-pills{gap:7px;margin-top:13px}
+.story-hero-pills span{font-size:10px;padding:6px 10px;border:1px solid #fff;background:#ffffffd9;color:#387052}
+.story-random{min-height:48px;margin-top:15px;padding:0 17px;border:2px solid #fff;border-radius:23px;background:linear-gradient(#ffc64e,#ff8d22);box-shadow:0 5px 0 #d66c21,0 7px 12px #bb773333;font-size:clamp(13px,3vw,17px)}
+.story-hero-art{align-self:stretch;min-height:0;overflow:visible}
+.story-book-emoji{position:absolute;z-index:3;left:10%;bottom:16%;width:clamp(90px,25vw,145px);height:clamp(90px,25vw,145px);font-size:clamp(52px,14vw,85px);border-width:6px;border-radius:30px;transform:rotate(-9deg);box-shadow:0 9px 0 #e5b451,0 17px 25px #9d8b4b44}
+.story-scene-cloud{position:absolute;font-size:clamp(28px,8vw,48px);filter:drop-shadow(0 3px 3px #fff8)}
+.story-scene-cloud.cloud-a{right:3%;top:5%}
+.story-scene-cloud.cloud-b{left:0;top:28%;font-size:clamp(22px,6vw,36px)}
+.story-scene-rainbow{position:absolute;right:4%;top:22%;font-size:clamp(45px,12vw,75px);filter:drop-shadow(0 4px 3px #fff}
+.story-scene-castle{position:absolute;right:1%;top:37%;font-size:clamp(40px,11vw,70px);filter:drop-shadow(0 5px 3px #5c9a5440}
+.story-scene-kids{position:absolute;right:0;bottom:29%;font-size:clamp(40px,11vw,72px);filter:drop-shadow(0 5px 3px #5c9a5440}
+.story-scene-rabbit{position:absolute;left:0;bottom:5%;font-size:clamp(35px,9vw,60px);filter:drop-shadow(0 5px 3px #5c9a5440}
+.story-hero-star{right:0;top:12%;font-size:34px;color:#fff5a4}
+.story-hero-bubble{left:5%;top:12%;font-size:26px}
+.story-hero-flower{right:0;bottom:2%;font-size:33px}
+.story-search-label{font-size:17px;margin-top:24px}
+.story-search{border-radius:21px;padding:15px 17px;font-size:15px;border-color:#bfe9d5;box-shadow:0 4px 0 #dcefe4}
+.story-filter{border-radius:22px;padding:10px 16px;font-size:13px}
+.story-filter.active{box-shadow:0 4px 0 #2e9e70}
+.story-card{border-radius:24px;padding:9px}
+.story-thumb-wrap{border-radius:18px}
+.story-card h3{font-size:16px}
+.story-card button{border-radius:17px;min-height:42px;font-size:13px}
+@media(max-width:430px){
+ .story-brand{padding:4px 5px 18px;gap:9px}
+ .story-brand-mark{width:43px;height:43px;font-size:31px}
+ .story-brand strong{font-size:23px}
+ .story-brand small{font-size:10px}
+ .story-hero{min-height:clamp(315px,91vw,390px);padding:15px 8px 15px 13px;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+ .story-hero h2{font-size:clamp(22px,6vw,28px)}
+ .story-hero p{font-size:11px}
+ .story-hero-pills span{font-size:9px;padding:5px 7px}
+ .story-random{padding:0 10px;font-size:12px;min-height:43px}
+ .story-book-emoji{left:0;bottom:16%;width:clamp(82px,24vw,105px);height:clamp(82px,24vw,105px);font-size:53px}
+ .story-scene-kids{right:-5%;bottom:29%;font-size:clamp(38px,11vw,54px)}
+ .story-scene-castle{right:-6%;top:38%;font-size:clamp(38px,10vw,55px)}
+ .story-scene-rainbow{right:0;top:23%;font-size:48px}
+ .story-scene-rabbit{left:-5%;bottom:5%;font-size:38px}
+ .story-search-label{font-size:15px;margin-top:23px}
+}
+@media(min-width:600px){
+ .story-hero{min-height:420px;padding:28px}
+ .story-hero h2{font-size:36px}
+ .story-hero p{font-size:15px}
+ .story-book-emoji{width:150px;height:150px;font-size:88px}
+}
