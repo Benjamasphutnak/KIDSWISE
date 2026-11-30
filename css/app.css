@@ -30,7 +30,9 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .kw-chip-orange { background: #ffe9cf; color: #a24b00; }
 .kw-chip-red { background: #ffe0dc; color: #b42318; }
 .kw-chip-gray { background: #eef2f1; color: #44524e; }
-.kw-select { appearance: none; -webkit-appearance: none; border: none; cursor: pointer; }
+.kw-select { appearance: none; -webkit-appearance: none; border: none; cursor: pointer; color: #1f2d29 !important; text-shadow: none !important; font-family: 'Mitr', sans-serif; }
+.kw-select:focus { color: #1f2d29 !important; }
+.kw-select option, .kw-select optgroup { color: #1f2d29 !important; background-color: #fff !important; font-family: 'Mitr', sans-serif; }
 .kw-field { display: flex; flex-direction: column; gap: 6px; font-size: 16px; color: #2c3b37; }
 .kw-field input, .kw-field select, .kw-field textarea { height: 48px; box-sizing: border-box; padding: 0 14px; border-radius: 14px; border: 2px solid #d8e4e2; background: #fff; font-size: 17px; color: #1f2d29; }
 .kw-field textarea { height: 110px; padding: 12px 14px; resize: vertical; }
@@ -84,4 +86,4 @@ details.kw-acc summary::-webkit-details-marker { display: none; }
 }
 
 /* Make native select options readable in dropdown menus */
-.kw-select option { color: #1f2d29; background: #fff; text-shadow: none; }
+.kw-select option { color: #1f2d29 !important; background: #fff !important; text-shadow: none !important; }
