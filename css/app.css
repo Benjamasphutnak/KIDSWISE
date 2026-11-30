@@ -82,3 +82,6 @@ details.kw-acc summary::-webkit-details-marker { display: none; }
   .kw-nav, .kw-nav-sticky { width: calc(100% - 16px) !important; max-width: 100%; }
   .kw-header { padding-left: 12px; padding-right: 12px; }
 }
+
+/* Make native select options readable in dropdown menus */
+.kw-select option { color: #1f2d29; background: #fff; text-shadow: none; }
