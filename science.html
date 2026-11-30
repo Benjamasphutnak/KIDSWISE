@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf8f1">
+<title>KIDWISE – โลกวิทยาศาสตร์ตัวน้อย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e9f8f4,#f8fff9);color:#285b4c;font-family:Prompt,sans-serif;padding:20px 14px 40px}.wrap{max-width:720px;margin:auto}.back{display:inline-flex;text-decoration:none;color:#338b70;font-weight:600;margin:4px 0 16px}.hero{position:relative;overflow:hidden;border:3px solid white;border-radius:30px;padding:25px 22px;background:linear-gradient(135deg,#b9f0dc,#cdeaff 70%,#fff0bd);box-shadow:0 12px 26px #5b9e7b20}.hero .emoji{font-size:52px;float:right;filter:drop-shadow(0 5px 3px #4b94752c)}.eyebrow{font-size:11px;letter-spacing:1px;color:#4c9d80;font-weight:600}.hero h1{font:700 clamp(25px,6vw,34px)/1.3 Mitr,sans-serif;margin:9px 0;color:#235b49}.hero p{font-size:13px;line-height:1.8;margin:8px 0 0;color:#547e6d;max-width:440px}.section{margin:22px 2px 12px;font:600 20px Mitr,sans-serif}.topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.topic{border:2px solid white;border-radius:23px;padding:16px 14px;background:#fff;box-shadow:0 6px 15px #619c7a16}.topic .ico{font-size:31px}.topic h3{font:600 16px Mitr,sans-serif;margin:5px 0}.topic p{font-size:11px;line-height:1.7;color:#789387;margin:0}.quiz{padding:19px;border:2px solid white;border-radius:26px;background:#fff;box-shadow:0 7px 18px #619c7a18}.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#7d9c8e}.progress{height:8px;border-radius:9px;background:#eaf5ee;overflow:hidden;margin:12px 0 18px}.bar{height:100%;width:0;background:linear-gradient(90deg,#7ad8b7,#8cc8f7);transition:width .2s}.question{font:600 19px/1.5 Mitr,sans-serif;margin:0 0 15px}.answers{display:grid;gap:9px}.answer{width:100%;border:2px solid #e7f3ec;border-radius:15px;padding:12px;text-align:left;background:#f8fffb;color:#315e4e;font:500 14px Prompt,sans-serif;cursor:pointer}.answer:hover{border-color:#9cddc5}.answer:disabled{cursor:default}.feedback{min-height:26px;margin:12px 0 4px;font-size:13px;font-weight:600}.next{display:none;border:0;border-radius:20px;background:#f59a48;color:#fff;padding:11px 18px;font:600 13px Mitr,sans-serif;cursor:pointer}.fact{margin-top:14px;padding:16px 18px;border-radius:22px;background:#fff5d5;border:1px solid #fff0b8;font-size:12px;line-height:1.8;color:#806b37}.fact b{font:600 15px Mitr,sans-serif}.foot{text-align:center;color:#89a397;font-size:11px;margin-top:20px}
+@media(max-width:420px){.topics{gap:9px}.topic{padding:13px 11px}.hero{padding:22px 17px}.question{font-size:17px}}
+</style>
+</head>
+<body><main class="wrap">
+<a class="back" href="index.html">← กลับหน้า KIDWISE</a>
+<section class="hero"><span class="emoji">🔬🐸</span><div class="eyebrow">KIDWISE · LITTLE SCIENTISTS</div><h1>โลกวิทยาศาสตร์<br>ตัวน้อย</h1><p>มาสำรวจธรรมชาติ สัตว์ พืช โลก และอวกาศ พร้อมตอบคำถามสนุก ๆ เพื่อค้นพบสิ่งใหม่รอบตัวเรา!</p></section>
+<h2 class="section">🌱 วันนี้เราเรียนรู้อะไรได้บ้าง?</h2>
+<section class="topics">
+<article class="topic"><div class="ico">🌿</div><h3>พืชและธรรมชาติ</h3><p>ต้นไม้ต้องการน้ำ แสงแดด และอากาศเพื่อเติบโต</p></article>
+<article class="topic"><div class="ico">🐾</div><h3>โลกของสัตว์</h3><p>สัตว์แต่ละชนิดมีลักษณะและที่อยู่อาศัยต่างกัน</p></article>
+<article class="topic"><div class="ico">🌍</div><h3>โลกของเรา</h3><p>เรียนรู้ดิน น้ำ อากาศ และสิ่งแวดล้อมใกล้ตัว</p></article>
+<article class="topic"><div class="ico">🌙</div><h3>ท้องฟ้าและอวกาศ</h3><p>ดวงอาทิตย์ให้แสงสว่าง ส่วนดวงจันทร์โคจรรอบโลก</p></article>
+</section>
+<h2 class="section">⭐ นักสำรวจตัวน้อย ลองตอบดู!</h2>
+<section class="quiz" aria-live="polite">
+<div class="quiz-top"><span id="counter">คำถาม 1 จาก 5</span><span id="score">ดาวที่ได้ ⭐ 0</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h3 class="question" id="question"></h3>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback"></div>
+<button class="next" id="next">ข้อต่อไป ➜</button>
+</section>
+<aside class="fact"><b>🧪 ภารกิจนักวิทยาศาสตร์ที่บ้าน</b><br>ลองสังเกตเมล็ดถั่วที่วางบนสำลีชื้นทุกวัน แล้ววาดภาพการเปลี่ยนแปลง ขอให้ผู้ใหญ่ช่วยดูแลและทำกิจกรรมด้วยกันนะ</aside>
+<p class="foot">KIDWISE · เรียนรู้ด้วยความสงสัย สนุกกับการค้นพบ 💚</p>
+</main>
+<script>
+const quiz=[
+{q:"พืชต้องการสิ่งใดเพื่อช่วยให้เติบโต?",a:["น้ำและแสงแดด","ขนมหวาน","ของเล่น"],c:0,why:"พืชใช้น้ำ แสงแดด และอากาศในการเติบโต"},
+{q:"สัตว์ชนิดใดอาศัยอยู่ในน้ำเป็นหลัก?",a:["แมว","ปลา","ไก่"],c:1,why:"ปลาหายใจด้วยเหงือกและใช้ชีวิตในน้ำ"},
+{q:"ดวงอาทิตย์เป็นอะไร?",a:["ดาวฤกษ์","ดาวเคราะห์","ดวงจันทร์"],c:0,why:"ดวงอาทิตย์เป็นดาวฤกษ์ที่ให้แสงและความร้อนแก่โลก"},
+{q:"น้ำแข็งเมื่อละลายจะกลายเป็นอะไร?",a:["ทราย","น้ำ","ลม"],c:1,why:"น้ำแข็งเป็นน้ำในสถานะของแข็ง เมื่อได้รับความร้อนจะละลายเป็นน้ำ"},
+{q:"ส่วนใดของพืชช่วยดูดน้ำจากดิน?",a:["ดอก","ใบ","ราก"],c:2,why:"รากช่วยดูดน้ำและแร่ธาตุจากดิน"}
+];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){answered=false;const item=quiz[index];$("counter").textContent="คำถาม "+(index+1)+" จาก "+quiz.length;$("score").textContent="ดาวที่ได้ ⭐ "+score;$("bar").style.width=(index/quiz.length*100)+"%";$("question").textContent=item.q;$("feedback").textContent="";$("next").style.display="none";$("next").textContent=index===quiz.length-1?"ดูผลการเรียนรู้ ✨":"ข้อต่อไป ➜";$("answers").innerHTML="";item.a.forEach((choice,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=["A. ","B. ","C. "][i]+choice;btn.addEventListener("click",()=>choose(i));$("answers").appendChild(btn)})}
+function choose(i){if(answered)return;answered=true;const item=quiz[index];document.querySelectorAll(".answer").forEach((btn,j)=>{btn.disabled=true;if(j===item.c){btn.style.borderColor="#7bd4af";btn.style.background="#eafff3"}if(j===i&&i!==item.c){btn.style.borderColor="#f5b2a2";btn.style.background="#fff1ed"}});if(i===item.c){score++;$("feedback").textContent="เก่งมาก! ได้รับ 1 ดาว ⭐ "+item.why;$("feedback").style.color="#29936f"}else{$("feedback").textContent="ลองเรียนรู้กันนะ 💡 "+item.why;$("feedback").style.color="#c77b48"}$("score").textContent="ดาวที่ได้ ⭐ "+score;$("bar").style.width=((index+1)/quiz.length*100)+"%";$("next").style.display="inline-block"}
+$("next").addEventListener("click",()=>{if(index<quiz.length-1){index++;render()}else{$("question").textContent="ยอดเยี่ยมนักสำรวจ! 🌟";$("answers").innerHTML="";$("feedback").textContent="หนูได้ "+score+" จาก "+quiz.length+" ดาว ลองเล่นอีกครั้งเพื่อเรียนรู้เพิ่มนะ";$("next").textContent="เล่นอีกครั้ง ↻";$("next").style.display="inline-block";$("next").onclick=()=>{index=0;score=0;$("next").onclick=null;render()}}});
+render();
+</script>
+</body></html>
