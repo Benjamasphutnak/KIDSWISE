@@ -125,10 +125,10 @@ body[data-page="storybook"] .kw-page{width:100%;min-height:100svh;overflow:visib
 .story-scene-cloud{position:absolute;font-size:clamp(28px,8vw,48px);filter:drop-shadow(0 3px 3px #fff8)}
 .story-scene-cloud.cloud-a{right:3%;top:5%}
 .story-scene-cloud.cloud-b{left:0;top:28%;font-size:clamp(22px,6vw,36px)}
-.story-scene-rainbow{position:absolute;right:4%;top:22%;font-size:clamp(45px,12vw,75px);filter:drop-shadow(0 4px 3px #fff}
-.story-scene-castle{position:absolute;right:1%;top:37%;font-size:clamp(40px,11vw,70px);filter:drop-shadow(0 5px 3px #5c9a5440}
-.story-scene-kids{position:absolute;right:0;bottom:29%;font-size:clamp(40px,11vw,72px);filter:drop-shadow(0 5px 3px #5c9a5440}
-.story-scene-rabbit{position:absolute;left:0;bottom:5%;font-size:clamp(35px,9vw,60px);filter:drop-shadow(0 5px 3px #5c9a5440}
+.story-scene-rainbow{position:absolute;right:4%;top:22%;font-size:clamp(45px,12vw,75px);filter:drop-shadow(0 4px 3px #fff)}
+.story-scene-castle{position:absolute;right:1%;top:37%;font-size:clamp(40px,11vw,70px);filter:drop-shadow(0 5px 3px #5c9a5440)}
+.story-scene-kids{position:absolute;right:0;bottom:29%;font-size:clamp(40px,11vw,72px);filter:drop-shadow(0 5px 3px #5c9a5440)}
+.story-scene-rabbit{position:absolute;left:0;bottom:5%;font-size:clamp(35px,9vw,60px);filter:drop-shadow(0 5px 3px #5c9a5440)}
 .story-hero-star{right:0;top:12%;font-size:34px;color:#fff5a4}
 .story-hero-bubble{left:5%;top:12%;font-size:26px}
 .story-hero-flower{right:0;bottom:2%;font-size:33px}
