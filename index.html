@@ -64,6 +64,12 @@ body[data-page="index"] .phone{width:100%;max-width:720px;min-height:100svh;marg
 @media(max-width:480px){body[data-page="index"] .phone{padding-left:14px;padding-right:14px}.kw-top{height:88px}.kw-hero{height:270px}.kw-hero-copy{width:59%;padding:24px 0 0 17px}.kw-hero-art{width:48%;height:66%;right:1%}.kw-hero h1{font-size:25px}.kw-card{min-height:153px}.kw-card .symbol{width:73px;height:73px}}
 @media(max-width:360px){.kw-hero{height:252px}.kw-hero-copy{width:62%;padding-left:13px}.kw-hero h1{font-size:22px}.kw-hero p{font-size:10px}.kw-card{min-height:143px}.kw-card b{font-size:13px}}
 
+/* Use the uploaded 8-card artwork only in the learning-card area; preserve other homepage sections */
+.kw-learning-image-wrap{position:relative!important;display:block!important;width:100%!important;overflow:hidden!important;border-radius:24px!important;background:transparent!important}
+.kw-learning-image{display:block!important;width:100%!important;height:auto!important}
+.kw-learning-hotspots{position:absolute!important;inset:3.5% 2.2% 3.5%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(4,minmax(0,1fr))!important;column-gap:2.4%!important;row-gap:2.1%!important}
+.kw-learning-hotspots a{display:block!important;min-width:0!important;min-height:0!important;border-radius:22px!important;background:transparent!important}
+
 </style>
 </head>
 <body data-page="index">
