@@ -649,11 +649,13 @@
           '<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="font-family:Mitr,sans-serif;font-weight:600;font-size:22px;color:#24342f">' + esc(c.name) + '</b>' + genderChip(c) + '</div>' +
           '<div style="font-size:15px;margin-top:2px">' + ageText(c) + '</div><div class="kw-muted">ช่วงวัย ' + g.label + ' · เกิด ' + thDate(c.birth) + '</div></div></div>' +
           '<div style="display:flex;gap:8px;margin-top:10px">' + (on ? '<span class="kw-chip kw-chip-green" style="flex:1;justify-content:center;height:40px;border-radius:20px;font-family:Mitr,sans-serif">กำลังดูโปรไฟล์นี้</span>' : '<button type="button" data-a="use" class="kw-btn kw-btn-sm kw-btn-green" style="flex:1">ดูโปรไฟล์นี้</button>') +
-          '<button type="button" data-a="edit" class="kw-btn kw-btn-sm kw-btn-ghost">แก้ไข</button>' + (S.children.length > 1 ? '<button type="button" data-a="del" class="kw-btn kw-btn-sm kw-btn-ghost">ลบ</button>' : '') + '</div>';
+          '<button type="button" data-a="edit" class="kw-btn kw-btn-sm kw-btn-ghost">แก้ไข</button>' + (S.children.length > 1 ? '<button type="button" data-a="del" class="kw-btn kw-btn-sm kw-btn-ghost">ลบ</button>' : '') + '</div>' +
+          '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" data-a="dev" class="kw-btn kw-btn-sm kw-btn-green" style="flex:1;font-size:16px">📊 ดูสรุปพัฒนาการ</button><button type="button" data-a="activities" class="kw-btn kw-btn-sm kw-btn-ghost" style="flex:1;font-size:16px">🎯 กิจกรรมตามวัย</button></div>';
         card.querySelectorAll('button').forEach(function (b) {
           b.addEventListener('click', function () {
             var a = b.getAttribute('data-a');
             if (a === 'use') { S.activeId = c.id; save(); drawProfiles(); }
+            if (a === 'dev' || a === 'activities') { S.activeId = c.id; save(); location.href = a === 'dev' ? 'development.html' : 'activities.html'; return; }
             if (a === 'edit') openForm(c);
             if (a === 'del') {
               if (!b.getAttribute('data-confirm')) { b.setAttribute('data-confirm', '1'); b.textContent = 'ยืนยันลบ'; b.style.color = '#b42318'; return; }
@@ -759,7 +761,7 @@
   if (isStandalone) hideInstall();
   // ================= ตัวนับผู้ใช้ (เซิร์ฟเวอร์เดียวกับ KAOWIN) =================
   // ส่งแค่รหัสเครื่องแบบสุ่ม วันที่ ประเภทเครื่อง และสถานะติดตั้ง วันละครั้ง — ไม่ส่งชื่อหรือข้อมูลของลูก
-  var APP_VER = 'v3';
+  var APP_VER = 'v4';
   if (!ls('kidwise-since')) ls('kidwise-since', today());
   function devId() {
     var d = ls('kidwise-did');
