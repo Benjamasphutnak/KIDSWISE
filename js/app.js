@@ -283,51 +283,71 @@
 
   // ---------- กิจกรรม ----------
   if (page === 'activities') {
-    var body = $('body'), actDomain = 'all';
+    var body = $('body'), actDomain = 'all', actOpen = {};
     body.innerHTML = '<div id="cbar"></div>' + orangeSelect('gSel', 'เลือกช่วงอายุ') +
-      '<section class="kw-card" id="actSummary" style="border-radius:22px;padding:14px"></section>' +
-      '<div id="actFilters" style="display:flex;gap:7px;flex-wrap:wrap"></div>' +
+      '<section id="actSummary" style="border-radius:26px;padding:16px;background:linear-gradient(135deg,#e5f8ff 0%,#f5eaff 48%,#fff2c8 100%);border:2px solid #fff;box-shadow:0 7px 18px rgba(72,151,190,.13)"></section>' +
+      '<section id="actDailyTip" style="border-radius:22px;padding:13px 15px;background:linear-gradient(135deg,#fff0f7,#f0e8ff);border:2px solid #fff;box-shadow:0 5px 14px rgba(193,113,174,.12)"><div style="display:flex;gap:10px;align-items:flex-start"><span style="font-size:28px">💡</span><div><b style="font-family:Mitr,sans-serif;color:#9a3f87;font-size:17px">ข้อเสนอแนะวันนี้</b><p style="margin:3px 0 0;color:#4c536e;font-size:14px;line-height:1.5">เลือกทำกิจกรรม 2–4 อย่างตามความสนใจของลูก ใช้เวลาสั้น ๆ และชวนคุย ให้กำลังใจระหว่างเล่น ไม่ต้องเร่งหรือเปรียบเทียบกับเด็กคนอื่น</p></div></div></section>' +
+      '<div id="actFilters" style="display:flex;gap:8px;flex-wrap:wrap"></div>' +
       '<p class="kw-muted" id="actCount" style="margin:0 6px"></p>' +
       '<div id="actList" style="display:flex;flex-direction:column;gap:12px"></div>' +
       '<a href="progress.html" class="kw-btn kw-btn-green" style="width:100%;box-sizing:border-box">ดูรายงานการเรียนรู้ของลูก →</a>';
     var ag = groupIndex(ageMonths(child()));
+    var actColors = {
+      body: { bg:'linear-gradient(135deg,#fff7d9,#e8ffd9)', edge:'#ffd66b', tag:'#dff7b8', accent:'#368a39', icon:'🏃' },
+      brain:{ bg:'linear-gradient(135deg,#f4eaff,#e2f2ff)', edge:'#c9a6ff', tag:'#e7d8ff', accent:'#7a48c6', icon:'🧠' },
+      emo:  { bg:'linear-gradient(135deg,#fff0f6,#ffe3ed)', edge:'#ffb6d1', tag:'#ffd8e8', accent:'#c44c82', icon:'💗' },
+      lang: { bg:'linear-gradient(135deg,#e8f6ff,#e3edff)', edge:'#9dd7ff', tag:'#d8edff', accent:'#247bb5', icon:'🔤' }
+    };
     function drawActs() {
       var c = child(), d = cdata(c), gid = D.AGE_GROUPS[ag].id, list = D.ACTIVITIES[gid];
       var n = list.filter(function (a) { return !!d.acts[a.id]; }).length;
       var percent = Math.round(n / Math.max(1, list.length) * 100);
       $('actSummary').innerHTML =
-        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="font-family:Mitr,sans-serif;font-size:18px;color:#27654f">ภารกิจวัย ' + D.AGE_GROUPS[ag].label + '</b><span class="kw-chip kw-chip-green">' + percent + '%</span></div>' +
-        '<div style="height:10px;border-radius:10px;background:#eaf1eb;overflow:hidden;margin:10px 0 7px"><div style="height:100%;width:' + percent + '%;background:linear-gradient(90deg,#67c88b,#f0c361);border-radius:10px"></div></div>' +
-        '<div style="font-size:13px;color:#65796d">ทำแล้ว ' + n + ' จาก ' + list.length + ' กิจกรรม · เลือกทำตามจังหวะของลูกได้เลย</div>';
-      var filters = [{ id:'all', label:'ทั้งหมด' }].concat(D.DOMAINS.map(function (x) { return { id:x.id, label:x.label }; }));
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><b style="font-family:Mitr,sans-serif;font-size:19px;color:#235c78">🌟 ภารกิจวัย ' + D.AGE_GROUPS[ag].label + '</b><span style="border-radius:18px;padding:6px 12px;background:#d8ffb9;color:#397d38;font:600 14px Prompt,sans-serif">' + n + ' / ' + list.length + ' · ' + percent + '%</span></div>' +
+        '<div style="height:12px;border-radius:20px;background:#e4eaf0;overflow:hidden;margin:12px 0 8px"><div style="height:100%;width:' + percent + '%;background:linear-gradient(90deg,#27c56d,#b8e83c,#ffc63d);border-radius:20px;transition:width .25s"></div></div>' +
+        '<div style="font-size:14px;color:#506d7b;line-height:1.45">' + (n === list.length ? '🎉 เยี่ยมมาก! ทำครบทุกกิจกรรมแล้ว วันนี้เล่นซ้ำสิ่งที่ชอบได้เลย' : '⭐ ทำแล้ว ' + n + ' จาก ' + list.length + ' กิจกรรม · ' + (n ? 'เก่งมาก ทำต่อได้ตามจังหวะของลูกนะ' : 'เริ่มจากกิจกรรมที่ลูกสนใจได้เลย')) + '</div>';
+      var filters = [{ id:'all', label:'✨ ทั้งหมด', color:'#27b56a' }].concat(D.DOMAINS.map(function (x) {
+        var c = actColors[x.id] || {accent:'#5b8f9e',tag:'#e7f3f5',icon:'🌈'};
+        return { id:x.id, label:c.icon + ' ' + x.label, color:c.accent, pale:c.tag };
+      }));
       $('actFilters').innerHTML = filters.map(function (f) {
         var on = actDomain === f.id;
-        return '<button type="button" data-domain="' + f.id + '" style="border:0;border-radius:16px;padding:8px 13px;background:' + (on ? '#3ca86a' : '#fff') + ';color:' + (on ? '#fff' : '#49685a') + ';font:500 13px Prompt,sans-serif;box-shadow:0 2px 7px #527b6318;cursor:pointer">' + f.label + '</button>';
+        return '<button type="button" data-domain="' + f.id + '" style="border:2px solid ' + (on ? f.color : '#fff') + ';border-radius:20px;padding:9px 13px;background:' + (on ? f.color : (f.pale || '#fff')) + ';color:' + (on ? '#fff' : '#35566a') + ';font:500 13px Prompt,sans-serif;box-shadow:0 3px 8px rgba(68,112,144,.12);cursor:pointer">' + f.label + '</button>';
       }).join('');
       $('actFilters').querySelectorAll('button[data-domain]').forEach(function (b) {
         b.addEventListener('click', function () { actDomain = b.getAttribute('data-domain'); drawActs(); });
       });
       var visible = list.filter(function (a) { return actDomain === 'all' || a.domain === actDomain; });
-      $('actCount').textContent = 'แสดง ' + visible.length + ' กิจกรรม · ทำแล้ว ' + n + ' จาก ' + list.length;
+      $('actCount').textContent = '🎯 แสดง ' + visible.length + ' กิจกรรม · ทำแล้ว ' + n + ' จาก ' + list.length;
       $('actList').innerHTML = '';
-      visible.forEach(function (a) {
-        var on = !!d.acts[a.id];
-        var card = document.createElement('div'); card.className = 'kw-card'; card.style.cssText = 'border-radius:24px;padding:12px;display:flex;gap:12px;align-items:center';
-        card.innerHTML = '<img src="' + a.img + '" alt="" style="width:84px;height:84px;border-radius:18px;flex:none;' + fit(a.img) + '">' +
-          '<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="font-family:Mitr,sans-serif;font-weight:600;font-size:18px;color:#1f2d29">' + esc(a.title) + '</b>' + domainChip(a.domain) + '</div>' +
-          '<p style="margin:4px 0 0;font-size:15px;line-height:1.4;color:#3b4a46">' + esc(a.how) + '</p></div>' +
-          '<button type="button" class="kw-check ' + (on ? 'kw-check-on' : 'kw-check-off') + '" aria-pressed="' + on + '" aria-label="ทำแล้ว: ' + esc(a.title) + '">' + (on ? CHECK_BIG : '') + '</button>';
-        card.querySelector('button').addEventListener('click', function () {
-          if (on) delete d.acts[a.id];
+      visible.forEach(function (a, index) {
+        var on = !!d.acts[a.id], expanded = !!actOpen[a.id], theme = actColors[a.domain] || actColors.brain;
+        var card = document.createElement('article');
+        card.style.cssText = 'border-radius:25px;padding:12px;background:' + theme.bg + ';border:2px solid ' + theme.edge + ';box-shadow:0 6px 15px rgba(80,115,145,.12);overflow:hidden';
+        card.innerHTML =
+          '<div style="display:flex;gap:11px;align-items:center">' +
+          '<img src="' + esc(a.img) + '" alt="" style="width:82px;height:82px;border-radius:20px;flex:none;border:3px solid #fff;box-shadow:0 3px 9px rgba(50,70,90,.12);' + fit(a.img) + '">' +
+          '<div style="flex:1;min-width:0"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="font-family:Mitr,sans-serif;font-weight:600;font-size:18px;line-height:1.25;color:#213c55">' + esc(a.title) + '</b></div>' +
+          '<div style="margin-top:5px"><span style="display:inline-flex;border-radius:15px;padding:4px 10px;background:' + theme.tag + ';color:' + theme.accent + ';font:500 13px Prompt,sans-serif">' + theme.icon + ' ' + esc((D.DOMAINS.filter(function(x){return x.id===a.domain;})[0]||{}).label || 'กิจกรรม') + '</span></div>' +
+          '<p style="margin:5px 0 0;font-size:14px;line-height:1.4;color:#415a6c">' + esc(a.how) + '</p></div>' +
+          '<button type="button" class="kw-check ' + (on ? 'kw-check-on' : 'kw-check-off') + '" aria-pressed="' + on + '" aria-label="ทำแล้ว: ' + esc(a.title) + '" style="flex:none">' + (on ? CHECK_BIG : '') + '</button></div>' +
+          '<div style="display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap">' +
+          '<span style="border-radius:14px;background:#ffffffb8;padding:6px 9px;font-size:12px;color:#48677a">⏱ แนะนำ 5–10 นาที</span>' +
+          '<button type="button" data-details style="border:0;border-radius:16px;padding:7px 12px;background:#fff;color:' + theme.accent + ';font:600 13px Prompt,sans-serif;box-shadow:0 2px 6px rgba(50,70,90,.08);cursor:pointer">' + (expanded ? 'ซ่อนวิธีเล่น ▲' : 'ดูวิธีเล่น ✨') + '</button>' +
+          '<span style="margin-left:auto;font-size:12px;color:' + theme.accent + ';font-weight:600">' + (on ? '⭐ ทำแล้ววันนี้' : '🌈 ลองเล่นกัน') + '</span></div>' +
+          (expanded ? '<div style="margin-top:10px;border-radius:17px;padding:12px;background:#ffffffc9;color:#36566a"><b style="font-family:Mitr,sans-serif;color:' + theme.accent + '">🧩 วิธีเล่น</b><p style="margin:4px 0 8px;font-size:14px;line-height:1.5">' + esc(a.how) + '</p><div style="font-size:13px;line-height:1.45">🎯 <b>ช่วยฝึก:</b> ' + esc((D.DOMAINS.filter(function(x){return x.id===a.domain;})[0]||{}).label || 'ทักษะรอบด้าน') + '<br>💚 <b>คำแนะนำ:</b> ให้ผู้ใหญ่ดูแล เลือกอุปกรณ์ที่ปลอดภัย และหยุดพักเมื่อลูกเหนื่อย</div></div>' : '');
+        card.querySelector('button.kw-check').addEventListener('click', function () {
+          if (d.acts[a.id]) delete d.acts[a.id];
           else { d.acts[a.id] = today(); recordActivity(d, a); }
           save(); drawActs();
         });
+        card.querySelector('button[data-details]').addEventListener('click', function () { actOpen[a.id] = !actOpen[a.id]; drawActs(); });
         $('actList').appendChild(card);
       });
       if (!visible.length) $('actList').innerHTML = '<p class="kw-empty">ยังไม่มีกิจกรรมในหมวดนี้</p>';
     }
     childBar($('cbar'), function () { ag = groupIndex(ageMonths(child())); $('gSel').value = ag; drawActs(); });
-    groupSelect($('gSel'), ag, function (v) { ag = v; drawActs(); });
+    groupSelect($('gSel'), ag, function (v) { ag = v; actOpen = {}; drawActs(); });
     drawActs();
   }
 
