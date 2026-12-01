@@ -220,3 +220,46 @@ body[data-page="storybook"] .kw-page{width:100%;min-height:100svh;overflow:visib
  .story-hero-illustrated h2{font-size:clamp(22px,6vw,28px)!important}
  .story-hero-illustrated .story-random{align-self:center!important}
 }
+
+
+/* Final Story Land layout: clear copy zone above the fixed bottom navigation */
+.story-hero.story-hero-illustrated{
+ min-height:0!important;
+ height:auto!important;
+ aspect-ratio:700/620!important;
+ margin-bottom:28px!important;
+}
+.story-hero-illustrated .story-hero-background{
+ object-fit:contain!important;
+ object-position:center top!important;
+}
+.story-hero-illustrated .story-hero-copy{
+ bottom:clamp(72px,14vw,105px)!important;
+ left:12px!important;
+ right:12px!important;
+ padding:12px 13px 14px!important;
+ border-radius:22px!important;
+ background:linear-gradient(180deg,rgba(255,255,246,.76),rgba(255,255,246,.96))!important;
+ box-shadow:0 4px 16px rgba(45,120,82,.08)!important;
+ gap:5px!important;
+}
+.story-hero-illustrated h2{margin:3px 0!important;line-height:1.12!important}
+.story-hero-illustrated p{line-height:1.45!important}
+.story-hero-illustrated .story-hero-pills{margin-top:3px!important}
+.story-hero-illustrated .story-random{
+ margin-top:5px!important;
+ min-height:48px!important;
+ align-self:center!important;
+}
+@media(max-width:700px){
+ .story-hero.story-hero-illustrated{aspect-ratio:700/660!important}
+ .story-hero-illustrated .story-hero-copy{
+  bottom:clamp(78px,16vw,112px)!important;
+  left:9px!important;right:9px!important;
+  padding:10px 11px 12px!important;
+ }
+ .story-hero-illustrated h2{font-size:clamp(21px,5.8vw,26px)!important}
+ .story-hero-illustrated p{font-size:11px!important}
+ .story-hero-illustrated .story-hero-pills span{font-size:9px!important;padding:5px 8px!important}
+ .story-hero-illustrated .story-random{min-height:46px!important;font-size:16px!important}
+}
