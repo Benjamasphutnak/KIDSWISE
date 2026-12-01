@@ -536,7 +536,7 @@ function draw(){
  $('readerArt').alt='ภาพการ์ตูนประกอบเรื่อง '+current.title+' หน้า '+(page+1);$('readerEmoji').textContent=current.emoji||'📖';
  $('readerPageLabel').textContent='หน้า '+(page+1)+' · '+current.age;
  $('readerTitle').textContent=current.title;$('readerText').textContent=pages[page];
- var showStoryCaption=true;
+ var showStoryCaption=false;
  var artCaption=$('readerArtCaption');
  if(showStoryCaption){
   // Use the exact page text the child reads below the illustration.
