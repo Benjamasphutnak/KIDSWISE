@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 620" role="img" aria-label="KIDWISE Story Land, children discovering a magical storybook">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83e5f5"/><stop offset=".62" stop-color="#c8f9df"/><stop offset="1" stop-color="#a2e9a1"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#8de77f"/><stop offset="1" stop-color="#39bd72"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffe98a"/><stop offset="1" stop-color="#f6b83c"/></linearGradient>
+ <linearGradient id="book" x2="0" y2="1"><stop stop-color="#fffef3"/><stop offset="1" stop-color="#f5e6b9"/></linearGradient>
+ <radialGradient id="skin"><stop stop-color="#ffe5c3"/><stop offset="1" stop-color="#eaa56c"/></radialGradient>
+ <linearGradient id="hair" x2="0" y2="1"><stop stop-color="#75422c"/><stop offset="1" stop-color="#3e241c"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="9" stdDeviation="8" flood-color="#347a62" flood-opacity=".25"/></filter>
+</defs>
+<rect width="700" height="620" rx="38" fill="url(#sky)"/>
+<circle cx="585" cy="116" r="48" fill="#fff" opacity=".52"/>
+<g fill="#fff" opacity=".9"><ellipse cx="95" cy="105" rx="44" ry="23"/><ellipse cx="124" cy="93" rx="31" ry="27"/><ellipse cx="151" cy="107" rx="37" ry="19"/><ellipse cx="520" cy="72" rx="32" ry="18"/><ellipse cx="546" cy="60" rx="24" ry="22"/><ellipse cx="570" cy="73" rx="34" ry="17"/></g>
+<path d="M0 350 Q120 260 250 340 T500 320 T700 300 V620 H0Z" fill="#72d982"/>
+<path d="M0 425 Q180 340 360 425 T700 390 V620 H0Z" fill="url(#hill)"/>
+<g filter="url(#shadow)">
+ <path d="M388 280 A135 135 0 0 1 658 280" fill="none" stroke="#ef5c62" stroke-width="22"/>
+ <path d="M408 280 A115 115 0 0 1 638 280" fill="none" stroke="#ff9a3d" stroke-width="21"/>
+ <path d="M428 280 A95 95 0 0 1 618 280" fill="none" stroke="#ffe05c" stroke-width="20"/>
+ <path d="M448 280 A75 75 0 0 1 598 280" fill="none" stroke="#56cf75" stroke-width="19"/>
+ <path d="M468 280 A55 55 0 0 1 578 280" fill="none" stroke="#43bce8" stroke-width="18"/>
+ <path d="M488 280 A35 35 0 0 1 558 280" fill="none" stroke="#8c79e8" stroke-width="17"/>
+</g>
+<g transform="translate(490 228)" filter="url(#shadow)">
+ <rect x="0" y="50" width="120" height="105" rx="12" fill="#f9d76d" stroke="#fff" stroke-width="6"/>
+ <path d="M-12 60 L18 12 L47 60Z" fill="#f28a6a"/><path d="M30 60 L60 0 L91 60Z" fill="#e55e69"/><path d="M75 60 L104 15 L134 60Z" fill="#f28a6a"/>
+ <rect x="15" y="88" width="23" height="38" rx="10" fill="#7c9ce9"/><rect x="83" y="88" width="23" height="38" rx="10" fill="#7c9ce9"/>
+ <rect x="48" y="90" width="24" height="65" rx="12" fill="#9a6a47"/>
+ <g fill="#fff"><circle cx="18" cy="68" r="5"/><circle cx="60" cy="63" r="5"/><circle cx="102" cy="68" r="5"/></g>
+</g>
+<g filter="url(#shadow)">
+ <!-- left child -->
+ <g transform="translate(65 150)">
+  <path d="M55 160 Q8 173 0 255 L155 255 Q145 174 103 160Z" fill="#ffc83d" stroke="#fff" stroke-width="7"/>
+  <path d="M36 173 L64 220 L90 173" fill="#fff2bd"/>
+  <ellipse cx="78" cy="111" rx="77" ry="84" fill="url(#skin)" stroke="#fff" stroke-width="7"/>
+  <path d="M3 98 Q-10 5 78 0 Q159 0 155 95 Q130 46 77 48 Q38 54 3 98Z" fill="url(#hair)"/>
+  <path d="M0 63 Q42 10 123 30 L153 53 L157 22 Q72 -35 8 15Z" fill="#f5b52d" stroke="#fff" stroke-width="5"/>
+  <path d="M45 37 L110 34 L105 57 L48 61Z" fill="#e69a24"/>
+  <ellipse cx="49" cy="112" rx="15" ry="23" fill="#fff"/><ellipse cx="105" cy="112" rx="15" ry="23" fill="#fff"/>
+  <ellipse cx="52" cy="116" rx="8" ry="13" fill="#4b3026"/><ellipse cx="102" cy="116" rx="8" ry="13" fill="#4b3026"/>
+  <circle cx="55" cy="110" r="4" fill="#fff"/><circle cx="105" cy="110" r="4" fill="#fff"/>
+  <ellipse cx="25" cy="145" rx="17" ry="9" fill="#ef9a88" opacity=".6"/><ellipse cx="130" cy="145" rx="17" ry="9" fill="#ef9a88" opacity=".6"/>
+  <path d="M55 145 Q78 170 104 143 Q98 174 78 174 Q59 171 55 145Z" fill="#a7473f" stroke="#fff" stroke-width="4"/>
+  <path d="M37 181 Q16 207 36 224" fill="none" stroke="#e9ad7b" stroke-width="24" stroke-linecap="round"/>
+ </g>
+ <!-- right child -->
+ <g transform="translate(470 165)">
+  <path d="M35 165 Q-5 185 0 260 L155 260 Q150 180 100 165Z" fill="#f47ab5" stroke="#fff" stroke-width="7"/>
+  <ellipse cx="78" cy="112" rx="76" ry="84" fill="url(#skin)" stroke="#fff" stroke-width="7"/>
+  <path d="M2 104 Q-10 14 80 0 Q158 0 155 103 Q132 50 78 49 Q37 55 2 104Z" fill="url(#hair)"/>
+  <path d="M28 38 Q-2 2 34 -8 Q56 -12 78 10 Q102 -15 132 5 Q166 31 122 53 Q80 36 28 38Z" fill="#ff7fb4" stroke="#fff" stroke-width="5"/>
+  <path d="M47 33 L108 34 L103 54 L48 57Z" fill="#e85f9c"/>
+  <ellipse cx="48" cy="112" rx="15" ry="23" fill="#fff"/><ellipse cx="105" cy="112" rx="15" ry="23" fill="#fff"/>
+  <ellipse cx="51" cy="116" rx="8" ry="13" fill="#4b3026"/><ellipse cx="102" cy="116" rx="8" ry="13" fill="#4b3026"/>
+  <circle cx="54" cy="110" r="4" fill="#fff"/><circle cx="105" cy="110" r="4" fill="#fff"/>
+  <ellipse cx="24" cy="145" rx="17" ry="9" fill="#ef9a88" opacity=".6"/><ellipse cx="131" cy="145" rx="17" ry="9" fill="#ef9a88" opacity=".6"/>
+  <path d="M54 145 Q79 171 105 143 Q99 175 78 175 Q58 172 54 145Z" fill="#a7473f" stroke="#fff" stroke-width="4"/>
+ </g>
+</g>
+<!-- storybook -->
+<g transform="translate(180 405)" filter="url(#shadow)">
+ <path d="M0 70 Q100 0 170 56 Q245 0 340 70 L340 174 Q240 125 170 175 Q95 125 0 174Z" fill="url(#book)" stroke="#fff" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M170 57 L170 174" stroke="#dfc99b" stroke-width="5"/>
+ <g fill="#c9b58b" opacity=".65"><path d="M24 93 Q83 62 145 87 M24 111 Q83 80 145 105 M24 129 Q83 98 145 123 M194 87 Q256 62 316 93 M194 105 Q256 80 316 111 M194 123 Q256 98 316 129" fill="none" stroke="#c9b58b" stroke-width="4"/></g>
+ <path d="M95 72 Q105 25 135 46 Q150 55 170 42 Q191 55 205 46 Q232 24 242 72" fill="#9ee57e" stroke="#fff" stroke-width="5"/>
+ <path d="M130 54 L130 20 L150 20 L150 54 M190 54 L190 20 L210 20 L210 54" fill="#f8cf59" stroke="#fff" stroke-width="4"/>
+</g>
+<!-- bunny and fox -->
+<g transform="translate(18 410)" filter="url(#shadow)">
+ <ellipse cx="55" cy="115" rx="54" ry="48" fill="#fff" stroke="#fff" stroke-width="6"/>
+ <ellipse cx="28" cy="42" rx="18" ry="55" transform="rotate(-18 28 42)" fill="#fff" stroke="#fff" stroke-width="5"/>
+ <ellipse cx="75" cy="38" rx="18" ry="55" transform="rotate(18 75 38)" fill="#fff" stroke="#fff" stroke-width="5"/>
+ <ellipse cx="29" cy="42" rx="8" ry="37" transform="rotate(-18 29 42)" fill="#f6a8bc"/><ellipse cx="75" cy="38" rx="8" ry="37" transform="rotate(18 75 38)" fill="#f6a8bc"/>
+ <circle cx="40" cy="106" r="7" fill="#46352d"/><circle cx="72" cy="106" r="7" fill="#46352d"/><ellipse cx="56" cy="121" rx="9" ry="7" fill="#ef9aa7"/><path d="M56 127 Q48 140 39 132 M56 127 Q64 140 73 132" fill="none" stroke="#9b6b65" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g transform="translate(580 425)" filter="url(#shadow)">
+ <ellipse cx="45" cy="115" rx="50" ry="45" fill="#f6a33f" stroke="#fff" stroke-width="6"/>
+ <path d="M5 82 L-4 15 L35 45 L76 12 L86 82Z" fill="#f6a33f" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+ <path d="M10 61 L8 30 L29 49Z M57 49 L78 27 L72 62Z" fill="#fff0d7"/>
+ <ellipse cx="29" cy="106" rx="8" ry="12" fill="#fff"/><ellipse cx="61" cy="106" rx="8" ry="12" fill="#fff"/><circle cx="31" cy="108" r="4" fill="#44302a"/><circle cx="59" cy="108" r="4" fill="#44302a"/><ellipse cx="45" cy="121" rx="10" ry="7" fill="#fff"/><path d="M45 126 Q38 135 31 129 M45 126 Q52 135 59 129" fill="none" stroke="#8e5434" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g fill="#fff7a6" stroke="#fff" stroke-width="3"><path d="M55 55 L64 79 L89 88 L64 97 L55 122 L46 97 L21 88 L46 79Z"/><path d="M640 90 L647 108 L665 115 L647 122 L640 140 L633 122 L615 115 L633 108Z"/><path d="M350 150 L357 168 L375 175 L357 182 L350 200 L343 182 L325 175 L343 168Z"/></g>
+</svg>
