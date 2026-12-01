@@ -192,3 +192,31 @@ body[data-page="storybook"] .kw-page{width:100%;min-height:100svh;overflow:visib
  .story-hero-illustrated h2{font-size:36px}
  .story-hero-illustrated .story-random{align-self:flex-start}
 }
+
+
+/* Mobile hero framing correction: keep the complete illustration visible */
+.story-hero.story-hero-illustrated{
+ min-height:0!important;
+ height:auto!important;
+ aspect-ratio:1/1!important;
+ padding:0!important;
+}
+.story-hero-illustrated .story-hero-background{
+ object-fit:contain!important;
+ object-position:center top!important;
+ background:linear-gradient(180deg,#86e4f1 0%,#c8f7e4 65%,#9be59b 100%);
+}
+.story-hero-illustrated:before{
+ background:linear-gradient(180deg,rgba(255,255,255,0) 25%,rgba(244,255,247,.03) 43%,rgba(77,190,115,.08) 58%,rgba(255,255,244,.88) 76%,rgba(255,255,244,.97) 100%)!important;
+}
+.story-hero-illustrated .story-hero-copy{
+ padding:12px 14px 18px!important;
+ gap:6px!important;
+}
+@media(max-width:700px){
+ .story-hero.story-hero-illustrated{aspect-ratio:1/1.05!important}
+ .story-hero-illustrated .story-hero-background{object-fit:contain!important}
+ .story-hero-illustrated .story-hero-copy{padding:10px 12px 16px!important}
+ .story-hero-illustrated h2{font-size:clamp(22px,6vw,28px)!important}
+ .story-hero-illustrated .story-random{align-self:center!important}
+}
