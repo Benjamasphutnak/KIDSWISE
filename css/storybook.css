@@ -163,3 +163,32 @@ body[data-page="storybook"] .kw-page{width:100%;min-height:100svh;overflow:visib
  .story-hero p{font-size:15px}
  .story-book-emoji{width:150px;height:150px;font-size:88px}
 }
+
+
+/* Illustrated Story Land banner */
+.story-hero.story-hero-illustrated{position:relative;display:block;isolation:isolate;overflow:hidden;min-height:560px;height:auto;padding:0;border:4px solid #fff;border-radius:32px;background:#b8f2df;box-shadow:inset 0 2px 0 #fff,0 8px 0 #cdebd9,0 17px 25px rgba(79,145,111,.12)}
+.story-hero-illustrated .story-hero-background{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.story-hero-illustrated:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,0) 24%,rgba(244,255,247,.05) 47%,rgba(77,190,115,.12) 64%,rgba(255,255,244,.93) 79%,rgba(255,255,244,.97) 100%);pointer-events:none}
+.story-hero-illustrated .story-hero-copy{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:18px 18px 23px;max-width:none;text-align:left}
+.story-hero-illustrated .story-hero-kicker{font-size:10px;letter-spacing:1px;padding:6px 12px;background:#fffdf1eF;color:#47896a;border-radius:30px}
+.story-hero-illustrated .story-hero h2,.story-hero-illustrated h2{font-size:clamp(23px,5.6vw,33px);line-height:1.13;margin:3px 0 0;color:#145d43;text-shadow:0 1px 0 #fff}
+.story-hero-illustrated h2 em{color:#f18a24}
+.story-hero-illustrated p{font-size:clamp(12px,3vw,15px);line-height:1.55;margin:0;color:#326c50}
+.story-hero-illustrated .story-hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 0}
+.story-hero-illustrated .story-hero-pills span{font-size:11px;padding:7px 10px;border-radius:25px;background:#ffffffed;border:1px solid #fff;color:#34704f}
+.story-hero-illustrated .story-random{align-self:center;margin:8px 0 0;min-height:54px;padding:0 28px;border:3px solid #fff;border-radius:28px;background:linear-gradient(#ffc94e,#ff8a22);box-shadow:0 5px 0 #d76c20,0 7px 13px #9b6c3530;color:#fff;font-size:clamp(16px,4vw,21px);font-weight:700;text-shadow:0 1px 2px #b46a24}
+@media(max-width:430px){
+ .story-hero.story-hero-illustrated{min-height:550px;border-radius:29px}
+ .story-hero-illustrated .story-hero-background{object-position:center top}
+ .story-hero-illustrated .story-hero-copy{padding:15px 13px 20px;gap:6px}
+ .story-hero-illustrated h2{font-size:25px}
+ .story-hero-illustrated p{font-size:12px}
+ .story-hero-illustrated .story-hero-pills span{font-size:10px;padding:6px 9px}
+ .story-hero-illustrated .story-random{min-height:50px;font-size:17px;padding:0 23px}
+}
+@media(min-width:600px){
+ .story-hero.story-hero-illustrated{min-height:650px}
+ .story-hero-illustrated .story-hero-copy{padding:22px 28px 28px}
+ .story-hero-illustrated h2{font-size:36px}
+ .story-hero-illustrated .story-random{align-self:flex-start}
+}
