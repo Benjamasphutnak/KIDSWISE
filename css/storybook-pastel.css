@@ -1,0 +1,34 @@
+/* KIDWISE Story Land - pastel theme (list page only) */
+body[data-page="storybook"] .kw-page{background:linear-gradient(180deg,#eaf6ff,#fff3f7 55%,#fff9e8);color:#3f3159}
+body[data-page="storybook"] .story-brand,
+body[data-page="storybook"] .story-top-star,
+body[data-page="storybook"] .story-hero-kicker,
+body[data-page="storybook"] .story-hero-copy p,
+body[data-page="storybook"] .story-card .story-desc{display:none!important}
+body[data-page="storybook"] .story-top h1{color:#3f3159}
+body[data-page="storybook"] .story-top .story-meta{color:#6a5c80}
+body[data-page="storybook"] .story-back{color:#5b3fa0;background:#fff;box-shadow:0 4px 14px #6e50961a}
+
+body[data-page="storybook"] .story-hero.story-hero-illustrated{background:#fff!important;margin:0 0 18px!important;box-shadow:0 8px 24px #6e50961f}
+body[data-page="storybook"] .story-hero-illustrated .story-hero-background{content:url("../friends-bridge.jpg");height:210px!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important}
+body[data-page="storybook"] .story-hero-illustrated .story-hero-copy{background:#fff!important;padding:14px 16px 18px!important}
+body[data-page="storybook"] .story-hero-illustrated h2{color:#3f3159!important;text-shadow:none!important;font-size:21px!important}
+body[data-page="storybook"] .story-hero-illustrated h2 br{display:none}
+body[data-page="storybook"] .story-hero-illustrated h2 em{color:#8a3560;text-shadow:none}
+body[data-page="storybook"] .story-hero-illustrated .story-hero-pills span{background:#f4f0ff!important;color:#4a3560!important}
+body[data-page="storybook"] .story-hero-illustrated .story-random{align-self:stretch!important;background:#ffc9d6!important;color:#6b2440!important;box-shadow:none!important;border:0!important;text-shadow:none}
+
+body[data-page="storybook"] .story-search-label{color:#4a3560;margin-top:0}
+body[data-page="storybook"] .story-search{border-color:#e3d8ff;box-shadow:none;color:#3f3159}
+body[data-page="storybook"] .story-filter{color:#4a3560;background:#fff;box-shadow:0 3px 10px #6e50961a}
+body[data-page="storybook"] .story-filter.active{background:#d9ccff;color:#35235c;box-shadow:none}
+body[data-page="storybook"] #storyCount{color:#6a5c80}
+
+body[data-page="storybook"] .story-card{background:#fff;box-shadow:0 4px 14px #6e50961a}
+body[data-page="storybook"] .story-thumb-wrap{height:auto;aspect-ratio:1/1}
+body[data-page="storybook"] .story-card h3{color:#3f3159}
+body[data-page="storybook"] .story-card .story-meta{color:#6a5c80;font-size:11px}
+body[data-page="storybook"] .story-card button{background:#ffd9e2;color:#4a3560;box-shadow:none;min-height:44px}
+body[data-page="storybook"] .story-card:nth-child(4n+2) button{background:#d6ecff}
+body[data-page="storybook"] .story-card:nth-child(4n+3) button{background:#ffedb8}
+body[data-page="storybook"] .story-card:nth-child(4n) button{background:#dcf3dd}
