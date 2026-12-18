@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#c4ebf2"><title>KIDSWISE | นิทานภาพสำหรับเด็ก</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="css/app.css?v=kidwise-v5"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.story-wrap{max-width:540px;margin:auto;padding:10px 12px 110px}.story-top{display:flex;align-items:center;gap:10px;margin:6px 2px 14px}.story-back{border:0;border-radius:14px;width:42px;height:42px;background:#fff;box-shadow:0 4px 0 #d3e9df;font-size:22px;color:#146d56}.story-top h1{font:600 22px Mitr,sans-serif;color:#116b56;margin:0}.story-hero{border:3px solid #fff;border-radius:25px;padding:16px;background:linear-gradient(145deg,#d7fff0,#fff0c8);box-shadow:0 7px 0 #bce4d2,0 12px 22px #578c7020;margin-bottom:14px}.story-hero h2{font:600 23px Mitr,sans-serif;color:#08785e;margin:0 0 5px}.story-hero p{font-size:13px;line-height:1.6;color:#526c62;margin:0}.story-filter-row{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 12px}.story-filter{white-space:nowrap;border:2px solid #fff;border-radius:18px;padding:8px 13px;background:linear-gradient(#fff,#edf8f2);box-shadow:0 3px 0 #d8e9e1;font:13px Prompt,sans-serif;color:#35534a}.story-filter.active{background:linear-gradient(#78d77a,#2da85b);color:#fff}.story-search{width:100%;box-sizing:border-box;border:2px solid #d7ebe2;border-radius:16px;padding:12px 14px;font:15px Prompt,sans-serif;background:#fff;margin:0 0 12px}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.story-card{border:2px solid #fff;border-radius:22px;padding:10px;background:linear-gradient(150deg,#fff,#effbf6);box-shadow:0 6px 0 #d4ebdf,0 10px 16px #548f7020;display:flex;flex-direction:column;gap:6px;min-width:0}.story-thumb{width:100%;height:118px;object-fit:cover;border-radius:16px;box-shadow:0 4px 0 #c7e6d4;animation:floaty 4s ease-in-out infinite}.story-card h3{font:600 15px/1.35 Mitr,sans-serif;color:#214d3e;margin:2px 0}.story-meta{font-size:11px;color:#647d73}.story-desc{font-size:12px;line-height:1.55;color:#53675f;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.story-card button{border:0;border-radius:13px;padding:9px;color:#fff;background:linear-gradient(#ffb24a,#f47a12);box-shadow:0 4px 0 #d96a10;font:500 14px Prompt,sans-serif;margin-top:auto}.story-reader{position:fixed;inset:0;z-index:200;background:linear-gradient(180deg,#d2f5f0,#f9fff8);display:none;overflow-y:auto}.story-reader.open{display:block}.reader-inner{max-width:540px;margin:auto;padding:10px 14px 30px;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column}.reader-head{display:flex;align-items:center;gap:10px;padding:5px 0 10px}.reader-head button{border:0;border-radius:13px;background:#fff;width:42px;height:42px;font-size:22px;color:#166c56;box-shadow:0 4px 0 #d4e9df}.reader-head strong{font:500 15px Prompt,sans-serif;color:#32675a;flex:1}.reader-progress{height:8px;background:#e4f0e9;border-radius:20px;overflow:hidden;margin-bottom:12px}.reader-progress span{display:block;height:100%;background:linear-gradient(90deg,#30c49c,#ffb443);border-radius:20px;transition:width .25s}.reader-book{border:3px solid #fff;border-radius:27px;background:linear-gradient(155deg,#fff,#f2fff8);box-shadow:0 8px 0 #c5e7d6,0 14px 28px #52876a20;padding:12px;flex:1;display:flex;flex-direction:column}.reader-art-wrap{position:relative;overflow:hidden;border-radius:20px;background:#e6f8e8}.reader-art{width:100%;height:clamp(210px,38vh,330px);object-fit:cover;display:block;animation:floaty 5s ease-in-out infinite}.reader-spark{position:absolute;right:12px;top:8px;font-size:25px;animation:spark 2s ease-in-out infinite}.reader-page-label{font-size:11px;color:#739084;margin:14px 3px 3px}.reader-title{font:600 22px/1.4 Mitr,sans-serif;color:#08785e;margin:0 3px 8px}.reader-text{font:17px/2 Prompt,sans-serif;color:#314e43;margin:0 3px 12px;white-space:pre-line}.reader-lesson{background:linear-gradient(120deg,#fff0c9,#fff9e9);border-radius:17px;padding:12px;font:14px/1.7 Prompt,sans-serif;color:#77521b;margin-top:auto}.reader-controls{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:14px}.reader-controls button{border:0;border-radius:15px;min-height:46px;font:500 14px Prompt,sans-serif}.reader-prev,.reader-next{background:#fff;color:#176a55;box-shadow:0 4px 0 #cce5d8}.reader-play{background:linear-gradient(#ffb64c,#f47b13);color:#fff;box-shadow:0 4px 0 #d5660b}.reader-extra{display:flex;justify-content:center;gap:8px;margin-top:9px}.reader-extra button{border:0;border-radius:13px;background:#fff;padding:8px 13px;color:#3b685a;font:13px Prompt,sans-serif;box-shadow:0 3px 0 #dcebe3}.reader-voice{display:flex;flex-direction:column;gap:6px;margin:11px 2px 0;color:#547568;font:12px Prompt,sans-serif}.reader-voice select{width:100%;border:2px solid #fff;border-radius:14px;padding:10px 12px;background:#fff;color:#245748;font:13px Prompt,sans-serif;box-shadow:0 3px 0 #dcebe3}.reader-voice small{font-size:11px;line-height:1.5;color:#789087}.story-empty{text-align:center;padding:25px;color:#6b8178;grid-column:1/-1}@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}@keyframes spark{0%,100%{transform:scale(.9) rotate(-8deg)}50%{transform:scale(1.15) rotate(8deg)}}
+@media(max-width:360px){.story-grid{grid-template-columns:1fr}.story-thumb{height:150px}.reader-text{font-size:16px}}
+
+/* Story reader mobile polish – preview branch */
+.reader-inner{padding:10px 14px max(28px,env(safe-area-inset-bottom));}
+.reader-book{padding:10px;gap:7px;min-height:0;}
+.reader-art-wrap{border-radius:21px;box-shadow:0 5px 14px #3f82631c;flex:0 0 auto;}
+.reader-art{height:clamp(175px,29vh,245px);aspect-ratio:4/3;object-fit:cover;object-position:center;animation:none;}
+.reader-page-label{display:inline-flex;align-self:flex-start;background:#eaf8f1;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:#28745c;margin:6px 3px 0;}
+.reader-title{font-size:21px;line-height:1.35;margin:0 3px 3px;}
+.reader-text{font-size:16px;line-height:1.8;margin:0 3px 10px;letter-spacing:.05px;}
+.reader-lesson{margin-top:auto;padding:11px 12px;}
+.reader-controls{margin-top:12px;gap:7px;}
+.reader-controls button{min-height:44px;font-size:13px;}
+.reader-extra{margin-top:8px;flex-wrap:wrap;}
+.reader-voice{margin-top:9px;}
+@media(max-width:390px){
+ .reader-inner{padding-left:10px;padding-right:10px;}
+ .reader-art{height:clamp(165px,27vh,210px);}
+ .reader-title{font-size:19px;}
+ .reader-text{font-size:15px;line-height:1.75;}
+ .reader-controls button{font-size:12px;min-height:42px;}
+ .reader-extra button{padding:7px 10px;font-size:12px;}
+}
+
+
+/* Crisp, uncropped story illustrations */
+.reader-art{width:100%;height:auto!important;max-height:260px;aspect-ratio:3/2;object-fit:contain!important;object-position:center;background:#f4fff8;image-rendering:auto;}
+.reader-art-wrap{overflow:hidden;background:#f4fff8;}
+</style>
+<style>
+/* Give each story its own character marker while retaining the illustration artwork. */
+.story-thumb-wrap{position:relative;width:100%;height:118px;overflow:hidden;border-radius:16px}
+.story-thumb-wrap .story-thumb{display:block;width:100%;height:100%;object-fit:cover}
+.story-card-emoji{position:absolute;right:7px;top:7px;display:grid;place-items:center;width:36px;height:36px;border:2px solid rgba(255,255,255,.95);border-radius:13px;background:rgba(255,255,255,.88);box-shadow:0 3px 9px rgba(35,83,62,.18);font-size:22px;line-height:1}
+.reader-emoji{position:absolute;left:10px;top:8px;z-index:2;display:grid;place-items:center;width:42px;height:42px;border:2px solid rgba(255,255,255,.92);border-radius:15px;background:rgba(255,255,255,.84);box-shadow:0 4px 10px rgba(35,83,62,.18);font-size:27px}
+@media(max-width:360px){.story-card-emoji{width:32px;height:32px;font-size:19px}.story-thumb-wrap{height:150px}}
+</style>
+<style>
+/* Display one quadrant of the exact approved 2x2 story artwork sprite. */
+.reader-art-wrap.kw-story01-sprite{
+ position:relative;
+ width:100%;
+ height:auto;
+ aspect-ratio:360 / 237;
+ max-height:42vh;
+ overflow:hidden;
+ background:#fff3d7;
+}
+.reader-art-wrap.kw-story01-sprite .reader-art{
+ position:absolute;
+ width:200%;
+ height:200%;
+ max-width:none;
+ max-height:none;
+ object-fit:fill;
+ display:block;
+ animation:none;
+}
+.reader-art-wrap.kw-story01-sprite .reader-emoji,
+.reader-art-wrap.kw-story01-sprite .reader-spark{display:none}
+</style>
+<style id="kw-reader-responsive-v1">
+/* Reader scales to the real device viewport, with safe areas for notches. */
+.story-reader.open{
+  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+}
+.reader-inner{
+  box-sizing:border-box;width:100%;max-width:900px;margin-inline:auto;
+  padding-top:max(12px,env(safe-area-inset-top));
+  padding-right:max(14px,env(safe-area-inset-right));
+  padding-bottom:max(18px,env(safe-area-inset-bottom));
+  padding-left:max(14px,env(safe-area-inset-left));
+}
+.reader-book{box-sizing:border-box;width:100%;min-width:0;}
+.reader-art-wrap{width:100%;}
+.reader-art-wrap.kw-story01-sprite{
+  width:100%;max-height:min(48dvh,540px);aspect-ratio:360 / 237;
+}
+.reader-art-wrap.kw-story01-sprite .reader-art{
+  width:200%;height:200%;max-width:none;max-height:none;
+}
+/* Portrait tablets: use more of the available width and height. */
+@media (orientation:portrait) and (min-width:700px){
+  .reader-inner{max-width:940px;padding-left:24px;padding-right:24px;}
+  .reader-art-wrap.kw-story01-sprite{max-height:50dvh;}
+  .reader-title{font-size:clamp(23px,2.6vw,30px);}
+  .reader-text{font-size:clamp(18px,2vw,23px);line-height:1.85;}
+  .reader-controls button{min-height:52px;font-size:16px;}
+}
+/* Landscape phones and tablets: large illustration beside the reading text. */
+@media (orientation:landscape) and (min-width:560px){
+  .story-reader.open{overflow:hidden;}
+  .reader-inner{
+    width:100%;max-width:1480px;height:100vh;height:100dvh;min-height:0;
+    margin:0 auto;overflow:hidden;
+    padding-top:max(7px,env(safe-area-inset-top));
+    padding-right:max(18px,env(safe-area-inset-right));
+    padding-bottom:max(7px,env(safe-area-inset-bottom));
+    padding-left:max(18px,env(safe-area-inset-left));
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    gap:6px 14px;
+  }
+  .reader-head{grid-column:1 / -1;grid-row:1;margin:0;padding:0 0 2px;}
+  .reader-head button{width:38px;height:38px;}
+  .reader-head strong{font-size:14px;}
+  .reader-progress{grid-column:1 / -1;grid-row:2;height:6px;margin:0;}
+  .reader-book{
+    grid-column:1 / -1;grid-row:3;min-height:0;min-width:0;overflow:hidden;
+    display:grid;
+    grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto;
+    align-content:stretch;gap:6px 18px;padding:12px;
+  }
+  .reader-art-wrap{
+    grid-column:1;grid-row:1 / 5;
+    width:100%;height:100%;min-height:0;min-width:0;
+    align-self:stretch;aspect-ratio:auto;max-height:none;
+  }
+  .reader-art-wrap:not(.kw-story01-sprite) .reader-art{
+    width:100%;height:100%;max-height:none;aspect-ratio:auto;
+    object-fit:contain!important;
+  }
+  .reader-art-wrap.kw-story01-sprite{
+    width:100%;height:auto;max-height:100%;aspect-ratio:360 / 237;
+    align-self:center;overflow:hidden;
+  }
+  .reader-art-wrap.kw-story01-sprite .reader-art{
+    position:absolute;left:0;top:0;width:200%;height:200%;
+    max-width:none;max-height:none;object-fit:fill;
+  }
+  .reader-art-wrap.kw-story01-sprite .reader-emoji,
+  .reader-art-wrap.kw-story01-sprite .reader-spark{display:none;}
+  .reader-page-label{grid-column:2;grid-row:1;margin:0;align-self:start;}
+  .reader-title{grid-column:2;grid-row:2;margin:0 3px;font-size:clamp(20px,2vw,29px);line-height:1.3;}
+  .reader-text{
+    grid-column:2;grid-row:3;min-height:0;overflow-y:auto;
+    margin:0 3px 4px;font-size:clamp(15px,1.5vw,21px);line-height:1.8;
+    overscroll-behavior:contain;
+  }
+  .reader-lesson{grid-column:2;grid-row:4;margin-top:0;max-height:24%;overflow:auto;}
+  .reader-controls{grid-column:1;grid-row:4;margin:0;gap:10px;}
+  .reader-controls button{min-height:42px;font-size:14px;}
+  .reader-extra{
+    grid-column:2;grid-row:4;margin:0;align-self:center;
+    justify-content:flex-start;gap:8px;flex-wrap:nowrap;
+  }
+  .reader-extra button{padding:7px 12px;font-size:12px;}
+  .reader-voice{
+    grid-column:1 / -1;grid-row:5;margin:0;min-width:0;
+    display:grid;grid-template-columns:auto minmax(0,1fr);
+    align-items:center;gap:4px 10px;font-size:11px;
+  }
+  .reader-voice select{min-width:0;width:100%;padding:6px 9px;font-size:12px;}
+  .reader-voice small{display:none;}
+}
+/* Very short landscape screens: compact controls, preserve a usable picture. */
+@media (orientation:landscape) and (min-width:560px) and (max-height:480px){
+  .reader-inner{gap:4px 10px;padding-top:4px;padding-bottom:4px;}
+  .reader-head button{width:32px;height:32px;}
+  .reader-book{padding:8px;gap:4px 12px;}
+  .reader-controls button{min-height:36px;font-size:12px;}
+  .reader-extra button{padding:5px 8px;font-size:11px;}
+  .reader-voice{font-size:10px;}
+  .reader-voice select{padding:4px 7px;font-size:11px;}
+}
+</style>
+<style id="kw-reader-story02-sprite-v1">
+/* Story 2 uses a square 2x2 3D storyboard; crop one quadrant at a time. */
+.reader-art-wrap.kw-story02-sprite{
+  position:relative;width:100%;height:auto;aspect-ratio:1 / 1;
+  max-height:min(48dvh,540px);overflow:hidden;background:#eaf8ff;
+}
+.reader-art-wrap.kw-story02-sprite .reader-art{
+  position:absolute;left:0;top:0;width:200%;height:200%;
+  max-width:none;max-height:none;object-fit:fill;object-position:left top;
+  display:block;animation:none;
+}
+@media (orientation:landscape) and (min-width:560px){
+  .reader-art-wrap.kw-story02-sprite{
+    width:100%;height:auto;max-height:100%;aspect-ratio:1 / 1;
+    align-self:center;overflow:hidden;
+  }
+}
+</style>
+<style id="kw-reader-sprite-crop-fix-v2">
+/* Force exact 2x2 sprite geometry; generic .reader-art styles use !important. */
+.reader-art-wrap.kw-story01-sprite .reader-art,
+.reader-art-wrap.kw-story02-sprite .reader-art{
+  position:absolute!important;
+  left:0;
+  top:0;
+  width:200%!important;
+  height:200%!important;
+  min-width:200%!important;
+  min-height:200%!important;
+  max-width:none!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  object-fit:fill!important;
+  object-position:left top!important;
+  display:block!important;
+  animation:none!important;
+}
+.reader-art-wrap.kw-story01-sprite{
+  aspect-ratio:360 / 237!important;
+}
+.reader-art-wrap.kw-story02-sprite{
+  aspect-ratio:1 / 1!important;
+}
+</style>
+<style id="kw-reader-safari-bottom-clearance-v27">
+/* Keep the last controls scrollable above iOS Safari's floating toolbar. */
+.story-reader{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.reader-inner{
+  min-height:100%;
+  padding-bottom:max(150px,calc(env(safe-area-inset-bottom) + 120px))!important;
+}
+@media (orientation:landscape){
+  .reader-inner{padding-bottom:max(90px,calc(env(safe-area-inset-bottom) + 64px))!important}
+}
+</style>
+<style id="kw-reader-cloud-story-captions-v1">
+/* Crisp, editable Thai speech bubbles laid over the four cloud-story illustrations. */
+.reader-art-wrap.kw-story-captioned{isolation:isolate;position:relative;}
+.reader-art-wrap.kw-story-captioned .reader-emoji,
+.reader-art-wrap.kw-story-captioned .reader-spark{display:none!important;}
+.reader-art-caption{position:absolute;inset:0;z-index:6;pointer-events:none;}
+.reader-art-caption-title{
+ position:absolute;left:12px;top:12px;max-width:70%;
+ padding:7px 16px 8px;border:2px solid rgba(255,255,255,.98);
+ border-radius:17px;background:linear-gradient(135deg,#fff8d9,#fff);
+ box-shadow:0 4px 12px rgba(43,91,67,.20);
+ color:#08785e;font:600 clamp(16px,3.8vw,22px)/1.25 Mitr,sans-serif;
+ text-align:center;text-shadow:0 1px 0 #fff;
+}
+.reader-art-caption-bubble{
+ position:absolute;box-sizing:border-box;width:82%;max-width:min(82%,500px);
+ padding:9px 13px 10px;border:2px solid rgba(255,255,255,.98);
+ border-radius:21px;background:rgba(255,255,255,.95);
+ box-shadow:0 4px 13px rgba(40,80,60,.20);
+ color:#274d3e;font:500 clamp(12px,2.35vw,15px)/1.45 Prompt,sans-serif;
+ text-align:center;white-space:pre-line;overflow-wrap:anywhere;
+}
+.reader-art-caption-bubble:after{
+ content:"";position:absolute;width:12px;height:12px;bottom:-7px;right:25px;
+ background:rgba(255,255,255,.96);border-right:2px solid #fff;border-bottom:2px solid #fff;
+ transform:rotate(45deg);
+}
+.reader-art-caption.page-1 .reader-art-caption-bubble{right:12px;bottom:13px;max-width:72%;}
+.reader-art-caption.page-2 .reader-art-caption-bubble{right:12px;top:13px;max-width:66%;}
+.reader-art-caption.page-3 .reader-art-caption-bubble{right:12px;top:13px;max-width:66%;}
+.reader-art-caption.page-4 .reader-art-caption-bubble{left:12px;bottom:13px;max-width:72%;}
+@media(max-width:390px){
+ .reader-art-caption-title{left:9px;top:9px;padding:6px 11px;font-size:16px;}
+ .reader-art-caption-bubble{width:86%;max-width:86%;padding:7px 9px;font-size:11px;line-height:1.35;border-radius:17px;}
+ .reader-art-caption.page-1 .reader-art-caption-bubble{right:9px;bottom:9px;max-width:76%;}
+ .reader-art-caption.page-2 .reader-art-caption-bubble{right:9px;top:9px;max-width:70%;}
+ .reader-art-caption.page-3 .reader-art-caption-bubble{right:9px;top:9px;max-width:70%;}
+ .reader-art-caption.page-4 .reader-art-caption-bubble{left:9px;bottom:9px;max-width:76%;}
+}
+</style>
+<link rel="stylesheet" href="css/storybook.css?v=round3-navfix">
+ <link rel="stylesheet" href="css/storybook-pastel.css?v=1">
+</head><body data-page="storybook"><main class="phone kw-page"><div class="kw-status"></div><div class="story-wrap"><div class="story-brand"><span class="story-brand-mark">K</span><div><strong>KIDWISE</strong><small>เข้าใจทุกวัย ใส่ใจทุกการเติบโต</small></div><span class="story-brand-spark">✦</span></div><header class="story-top"><button class="story-back" onclick="location.href='menu.html'" aria-label="กลับเมนูหลัก">‹</button><div><h1>โลกนิทานมหัศจรรย์</h1><div class="story-meta">อ่านสนุก • ฟังเสียง • ชวนกันคิด</div></div><span class="story-top-star" aria-hidden="true">✦</span></header><section class="story-hero story-hero-illustrated"><img class="story-hero-background" src="assets/storyland-hero.svg" alt="เด็ก ๆ และสัตว์น่ารักกำลังค้นพบโลกนิทานมหัศจรรย์"><div class="story-hero-copy"><span class="story-hero-kicker">✦ KIDWISE STORY LAND ✦</span><h2>เปิดหนังสือแล้ว<br><em>ออกผจญภัย!</em> ✨</h2><p>เลือกตัวละครที่ชอบ ฟังนิทานทีละหน้า<br>แล้วช่วยกันตอบคำถามท้ายเรื่อง</p><div class="story-hero-pills"><span>📚 30 เรื่อง</span><span>🌱 3 ช่วงวัย</span><span>🔊 มีเสียงเล่า</span></div><button type="button" id="storyRandom" class="story-random">▶ สุ่มนิทานให้หนู 🎲</button></div></section><label class="story-search-label" for="storySearch">ค้นหาเรื่องโปรดของหนู</label><input id="storySearch" class="story-search" type="search" placeholder="🔎 ค้นหาชื่อนิทานหรือตัวละคร"><div id="storyFilters" class="story-filter-row"></div><div id="storyCount" class="story-meta" style="margin:0 4px 9px"></div><section id="storyGrid" class="story-grid"><p style="grid-column:1/-1;text-align:center;padding:20px;color:#58766a">กำลังเปิดนิทานทั้ง 30 เรื่อง…</p></section></div><nav id="kw-nav" class="kw-nav kw-nav-sticky" aria-label="เมนูด้านล่าง"></nav></main>
+<section id="storyReader" class="story-reader" role="dialog" aria-modal="true" aria-label="อ่านนิทาน"><div class="reader-inner"><header class="reader-head"><button id="readerClose" aria-label="ปิดนิทาน">×</button><strong id="readerCounter">หน้า 1 จาก 4</strong><button id="readerFavorite" aria-label="บันทึกนิทาน">♡</button></header><div class="reader-progress"><span id="readerProgress" style="width:25%"></span></div><article class="reader-book"><div class="reader-art-wrap"><img id="readerArt" class="reader-art" src="" alt="ภาพประกอบนิทาน"><span id="readerEmoji" class="reader-emoji" aria-hidden="true"></span><span class="reader-spark">✨</span><div id="readerArtCaption" class="reader-art-caption" hidden><div id="readerArtCaptionTitle" class="reader-art-caption-title" hidden></div><div id="readerArtCaptionBubble" class="reader-art-caption-bubble"><span id="readerArtCaptionText"></span></div></div></div><div id="readerPageLabel" class="reader-page-label">หน้า 1</div><h2 id="readerTitle" class="reader-title"></h2><p id="readerText" class="reader-text"></p><div id="readerLesson" class="reader-lesson" hidden></div><section id="storyQuestion" class="story-question" hidden aria-live="polite"><div class="story-question-heading"><span aria-hidden="true">🧠</span><div><b>ชวนหนูคิด</b><small id="storyQuestionNote">ลองเลือกคำตอบที่หนูคิดว่าใช่</small></div></div><p id="storyQuestionTitle" class="story-question-title"></p><div id="storyQuestionChoices" class="story-question-choices"></div><p id="storyQuestionFeedback" class="story-question-feedback" hidden></p></section></article><div class="reader-controls"><button id="readerPrev" class="reader-prev">ย้อนกลับ</button><button id="readerPlay" class="reader-play">🔊 ฟังเสียงนุ่มนวล</button><button id="readerNext" class="reader-next">หน้าถัดไป ›</button></div><div class="reader-extra"><button id="readerSlower">🐢 ช้าลง</button><button id="readerFaster">เร็วขึ้น</button><button id="readerStop">หยุดเสียง</button></div><label class="reader-voice" for="readerVoiceSelect">เลือกเสียงเล่านิทาน<select id="readerVoiceSelect"><option value="auto">เสียงนุ่มนวลอัตโนมัติ</option></select><small>ตัวเลือกขึ้นอยู่กับเสียงภาษาไทยที่ติดตั้งในอุปกรณ์ แนะนำเสียงผู้หญิงหรือเสียงธรรมชาติ หากมีให้เลือก</small></label></div></section>
+<script src="js/data.js?v=kidwise-v5"></script><script src="js/app.js?v=kidwise-v5"></script><script src="stories.js?v=6"></script><script src="js/story-prompts.js?v=1"></script><script>
+(function(){
+'use strict';
+var stories=window.KW_STORIES||[],age='ทั้งหมด',query='',current=null,page=0,rate=.72;
+var $=function(id){return document.getElementById(id)};
+var favKey='kidwise.storyFavorites',questionOrder=null,questionAnswered=false,questionFeedback='',completionSent=false;
+var readKey='kidwise.storyReads.guest';
+try{var profileStore=JSON.parse(localStorage.getItem('kidwise.v2')||'null');if(profileStore&&profileStore.activeId)readKey='kidwise.storyReads.'+profileStore.activeId}catch(e){}
+function readStories(){try{return JSON.parse(localStorage.getItem(readKey)||'[]')}catch(e){return[]}}
+function saveReadStories(list){try{localStorage.setItem(readKey,JSON.stringify(list))}catch(e){}}
+function favs(){try{return JSON.parse(localStorage.getItem(favKey)||'[]')}catch(e){return[]}}
+function save(a){try{localStorage.setItem(favKey,JSON.stringify(a))}catch(e){}}
+var filters=['ทั้งหมด','0–2 ปี','3–4 ปี','5–6 ปี','อ่านแล้ว','รายการโปรด'];
+function renderFilters(){
+ var el=$('storyFilters'); if(!el)return;
+ el.innerHTML=filters.map(function(x){return '<button type="button" class="story-filter '+(age===x?'active':'')+'" data-age="'+x+'">'+(x==='รายการโปรด'?'♥ ':'')+x+'</button>'}).join('');
+ el.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){age=b.dataset.age;renderFilters();render()})});
+}
+function render(){
+ var grid=$('storyGrid'); if(!grid)return;
+ var f=favs(),read=readStories(),list=stories.filter(function(s){
+  var q=query.toLowerCase().trim();
+  return (age==='ทั้งหมด'||age==='รายการโปรด'||age==='อ่านแล้ว'||s.age===age) &&
+   (age!=='รายการโปรด'||f.indexOf(s.id)>=0) &&
+   (age!=='อ่านแล้ว'||read.indexOf(s.id)>=0) &&
+   (!q||(s.title+' '+s.category+' '+s.text).toLowerCase().indexOf(q)>=0);
+ });
+ $('storyCount').textContent='แสดง '+list.length+' จาก '+stories.length+' เรื่อง';
+ grid.innerHTML=list.length?list.map(function(s){
+  var art=s.art||'rabbit-squirrel.jpg';
+  var duration=s.durationLabel||'อ่านประมาณ 5 นาที';
+  var readBadge=read.indexOf(s.id)>=0?'<span class="story-read-badge">อ่านแล้ว ✓</span>':'';
+  return '<article class="story-card"><div class="story-thumb-wrap"><img class="story-thumb" loading="lazy" src="'+art+'" alt="ภาพประกอบ '+s.title+'"><span class="story-card-emoji" aria-hidden="true">'+(s.emoji||'📚')+'</span>'+readBadge+'</div><div class="story-meta">'+s.age+' · '+s.category+' · '+duration+'</div><h3>'+s.title+'</h3><p class="story-desc">'+((s.pages&&s.pages[0])||s.text||'')+'</p><button type="button" data-open="'+s.id+'">'+(read.indexOf(s.id)>=0?'อ่านอีกครั้ง ↻':'📖 เปิดอ่านนิทาน')+'</button></article>';
+ }).join(''):'<div class="story-empty">ยังไม่พบนิทาน ลองเปลี่ยนคำค้นหานะ</div>';
+ grid.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){open(b.dataset.open)})});
+}
+function voiceScore(v){
+ var n=(v.name||'').toLowerCase(),s=0;
+ if(/premwadee|female|woman|หญิง|kanya/.test(n))s+=20;
+ if(/natural|online/.test(n))s+=8;
+ if(/google/.test(n))s+=3;
+ if(/niwat|piyawat|male|man|ชาย/.test(n))s-=20;
+ return s;
+}
+function thaiVoices(){
+ return window.speechSynthesis.getVoices().filter(function(v){return /^th(-|_|$)/i.test(v.lang)});
+}
+function refreshVoiceChoices(){
+ var select=$('readerVoiceSelect');if(!select)return;
+ var voices=thaiVoices(),saved='';
+ try{saved=localStorage.getItem('kidwise.storyVoice')||'auto'}catch(e){}
+ var html='<option value="auto">เสียงนุ่มนวลอัตโนมัติ</option>';
+ voices.sort(function(a,b){return voiceScore(b)-voiceScore(a)});
+ voices.forEach(function(v,i){
+  var label=(v.name||'เสียงภาษาไทย')+' ('+v.lang+')';
+  html+='<option value="'+String(v.voiceURI).replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'">'+label+'</option>';
+ });
+ select.innerHTML=html;
+ select.value=voices.some(function(v){return v.voiceURI===saved})?saved:'auto';
+}
+function chooseThaiVoice(){
+ var voices=thaiVoices(),select=$('readerVoiceSelect'),chosen=select&&select.value;
+ if(chosen&&chosen!=='auto'){
+  var exact=voices.find(function(v){return v.voiceURI===chosen});if(exact)return exact;
+ }
+ voices.sort(function(a,b){return voiceScore(b)-voiceScore(a)});
+ return voices[0]||null;
+}
+function speak(text){
+ if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){alert('อุปกรณ์นี้ไม่รองรับเสียงอ่าน');return}
+ var synth=window.speechSynthesis;
+ synth.cancel();
+ var voices=thaiVoices();
+ if(!voices.length){
+  var retried=false;
+  function retry(){
+   if(retried)return;
+   var ready=thaiVoices();
+   if(!ready.length)return;
+   retried=true;synth.removeEventListener('voiceschanged',retry);speak(text);
+  }
+  synth.addEventListener('voiceschanged',retry);
+  setTimeout(function(){retry();if(!retried){synth.removeEventListener('voiceschanged',retry);alert('ยังไม่พบเสียงภาษาไทยในอุปกรณ์ กรุณาติดตั้งเสียงภาษาไทยใน Windows หรือเลือกเสียงภาษาไทยในเบราว์เซอร์');}},1800);
+  return;
+ }
+ var u=new SpeechSynthesisUtterance(text);
+ u.lang='th-TH';
+ u.rate=rate;
+ u.pitch=1.06;
+ u.volume=0.88;
+ var voice=chooseThaiVoice();if(voice)u.voice=voice;
+ synth.speak(u);
+}
+
+var story01SpritePromise=null;
+var story01SpriteDataUrl=null;
+function loadStory01Image(pageIndex, storyId){
+ var image=$('readerArt'),wrap=image.parentNode;
+ wrap.classList.remove('kw-story02-sprite');
+ wrap.classList.add('kw-story01-sprite');
+ image.style.cssText='left:'+(pageIndex%2 ? '-100%' : '0')+';top:'+(pageIndex>=2 ? '-100%' : '0')+';';
+ if(story01SpriteDataUrl){
+  if(image.src!==story01SpriteDataUrl) image.src=story01SpriteDataUrl;
+  return;
+ }
+ if(!story01SpritePromise){
+  var files=[
+   'assets/story01-3d-parts/part-01.txt',
+   'assets/story01-3d-parts/part-02.txt',
+   'assets/story01-3d-parts/part-03.txt',
+   'assets/story01-3d-parts/part-04-gap.txt',
+   'assets/story01-3d-parts/part-04.txt',
+   'assets/story01-3d-parts/part-05.txt',
+   'assets/story01-3d-parts/part-06.txt'
+  ];
+  story01SpritePromise=Promise.all(files.map(function(path){
+   return fetch(path).then(function(response){
+    if(!response.ok) throw new Error('Could not load '+path);
+    return response.text();
+   });
+  })).then(function(parts){
+   var base64=parts.join('');
+   if(base64.length!==27808 || !/^UklGR/.test(base64) || !/=$/.test(base64) || !/^[A-Za-z0-9+/=]+$/.test(base64)){
+    throw new Error('The 3D story illustration data is incomplete');
+   }
+   story01SpriteDataUrl='data:image/webp;base64,'+base64;
+   if(current && current.id===storyId){
+    var liveImage=$('readerArt'),liveWrap=liveImage.parentNode;
+    liveWrap.classList.remove('kw-story02-sprite');
+    liveWrap.classList.add('kw-story01-sprite');
+    liveImage.style.cssText='left:'+(page%2 ? '-100%' : '0')+';top:'+(page>=2 ? '-100%' : '0')+';';
+    liveImage.src=story01SpriteDataUrl;
+   }
+   return story01SpriteDataUrl;
+  }).catch(function(error){
+   console.error('KIDWISE story 1 illustration:',error);
+   story01SpritePromise=null;
+   story01SpriteDataUrl=null;
+   if(current && current.id===storyId){
+    wrap.classList.remove('kw-story01-sprite','kw-story02-sprite');
+    image.style.cssText='';
+    image.src='rabbit-squirrel.jpg?story01-art-fallback';
+   }
+  });
+ }
+}
+
+var story02SpritePromise=null;
+var story02SpriteDataUrl=null;
+function loadStory02Image(pageIndex, storyId){
+ var image=$('readerArt');
+ var wrap=image.parentNode;
+ // Page 1 uses the dedicated cloud-and-seedling artwork, not the faulty
+ // first quadrant of the old combined sprite (which contained rabbit friends).
+ if(pageIndex===0){
+  wrap.classList.remove('kw-story01-sprite','kw-story02-sprite');
+  image.style.cssText='';
+  image.src='cloud-sprout.jpg?story02-page1-v27';
+  return;
+ }
+ wrap.classList.remove('kw-story01-sprite');
+ wrap.classList.add('kw-story02-sprite');
+ image.style.left=(pageIndex%2 ? '-100%' : '0');
+ image.style.top=(pageIndex>=2 ? '-100%' : '0');
+ if(story02SpriteDataUrl){
+  if(image.src!==story02SpriteDataUrl) image.src=story02SpriteDataUrl;
+  return;
+ }
+ if(image.dataset.story02Loading==='1') return;
+ image.dataset.story02Loading='1';
+ if(!story02SpritePromise){
+  var files=[
+   'assets/story02-sprite-part-01a.txt',
+   'assets/story02-sprite-part-01b.txt',
+   'assets/story02-sprite-part-02.txt',
+   'assets/story02-sprite-part-03.txt',
+   'assets/story02-sprite-part-04.txt',
+   'assets/story02-sprite-part-05.txt',
+   'assets/story02-sprite-part-06.txt',
+   'assets/story02-sprite-part-07.txt'
+  ];
+  story02SpritePromise=Promise.all(files.map(function(path){
+   return fetch(path).then(function(response){
+    if(!response.ok) throw new Error('Could not load '+path);
+    return response.text();
+   });
+  })).then(function(parts){
+   var base64=parts.join('');
+   if(base64.length!==41772) throw new Error('Cloud story illustration data is incomplete');
+   if(!/^UklGR/.test(base64)) throw new Error('Cloud story illustration is not a WebP image');
+   return 'data:image/webp;base64,'+base64;
+  });
+ }
+ story02SpritePromise.then(function(src){
+  story02SpriteDataUrl=src;
+  if(current && current.id===storyId && page!==0) image.src=src;
+  image.dataset.story02Loading='';
+ }).catch(function(error){
+  console.error('KIDWISE story 2 illustration:',error);
+  image.dataset.story02Loading='';
+  story02SpritePromise=null;
+  story02SpriteDataUrl=null;
+  if(current && current.id===storyId){
+   wrap.classList.remove('kw-story01-sprite','kw-story02-sprite');
+   image.style.cssText='';
+   image.src='cloud-sprout.jpg';
+  }
+ });
+}
+
+
+function loadStory03Image(pageIndex){
+ var image=$('readerArt'),wrap=image.parentNode;
+ wrap.classList.remove('kw-story01-sprite');
+ wrap.classList.add('kw-story02-sprite');
+ image.style.left=(pageIndex%2 ? '-100%' : '0');
+ image.style.top=(pageIndex>=2 ? '-100%' : '0');
+ image.src='assets/story03-pages-sprite.svg?story03-scenes-v1';
+}
+
+function shuffleQuestionOptions(options){var a=options.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function drawStoryQuestion(){
+ var panel=$('storyQuestion'),q=(window.KW_STORY_PROMPTS||{})[current&&current.id];
+ if(!panel||!q){if(panel)panel.hidden=true;return;}
+ panel.hidden=page!==((current.pages||[current.text]).length-1);if(panel.hidden)return;
+ if(!questionOrder)questionOrder=shuffleQuestionOptions(q.options);
+ $('storyQuestionTitle').textContent=q.question;
+ $('storyQuestionNote').textContent=current.age==='0–2 ปี'?'ชวนผู้ใหญ่ช่วยอ่าน แล้วให้หนูชี้คำตอบนะ':'ลองเลือกคำตอบที่หนูคิดว่าใช่';
+ $('storyQuestionChoices').innerHTML=questionOrder.map(function(o,i){return '<button type="button" class="story-choice" data-choice="'+i+'"><span>'+o.emoji+'</span><b>'+o.text+'</b></button>'}).join('');
+ if(questionAnswered){$('storyQuestionChoices').querySelectorAll('button').forEach(function(b){b.disabled=true;if(questionOrder[Number(b.getAttribute('data-choice'))].correct)b.classList.add('story-choice-correct')});$('storyQuestionFeedback').hidden=false;$('storyQuestionFeedback').textContent=questionFeedback;}
+ else{$('storyQuestionFeedback').hidden=true;$('storyQuestionChoices').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(questionAnswered)return;var picked=questionOrder[Number(b.getAttribute('data-choice'))],correct=questionOrder.filter(function(x){return x.correct})[0];questionAnswered=true;questionFeedback=picked.correct?'เยี่ยมเลย! หนูจำเรื่องได้เก่งมาก 🌟':'เก่งมากที่ลองคิดนะ! คำตอบที่เราเรียนรู้คือ “'+correct.text+'” 💛';drawStoryQuestion()})})}
+}
+function markStoryCompleted(){
+ if(!current||completionSent)return;completionSent=true;
+ var list=readStories();if(list.indexOf(current.id)<0){list.push(current.id);saveReadStories(list)}
+ document.dispatchEvent(new CustomEvent('kidwise:storycompleted',{detail:{storyId:current.id,title:current.title,age:current.age}}));render();
+}
+function draw(){
+ var readerImage=$('readerArt');
+ var readerWrap=readerImage.parentNode;
+ readerWrap.classList.remove('kw-story01-sprite','kw-story02-sprite','kw-story-captioned');
+ readerImage.style.cssText='';
+ $('readerArtCaption').hidden=true;
+ var pages=current.pages||[current.text],total=pages.length;
+ $('readerCounter').textContent='หน้า '+(page+1)+' จาก '+total;
+ $('readerProgress').style.width=((page+1)/total*100)+'%';
+ var artSet=['rabbit-squirrel.jpg','cloud-sprout.jpg','duck-family.jpg','bear-ball.jpg','friends-bridge.jpg','turtle-rainbow.jpg'];
+ var artStart=artSet.indexOf(current.art||'rabbit-squirrel.jpg');
+ if(artStart<0)artStart=0;
+ var nextArt=artSet[(artStart+page)%artSet.length];
+ $('readerArt').loading='eager';
+ var storyArt=(current.pageArts&&current.pageArts[page])||current.art||'rabbit-squirrel.jpg';
+ if(current.id==='story-01'){
+  loadStory01Image(page,current.id);
+ }else if(current.id==='story-02'){
+  loadStory02Image(page,current.id);
+ }else if(current.id==='story-03'){
+  loadStory03Image(page);
+ }else{
+  $('readerArt').parentNode.classList.remove('kw-story01-sprite','kw-story02-sprite');
+  $('readerArt').style.cssText='';
+  $('readerArt').src=storyArt+'?v=18-'+encodeURIComponent(current.id)+'-'+page;
+ }
+ $('readerArt').alt='ภาพการ์ตูนประกอบเรื่อง '+current.title+' หน้า '+(page+1);$('readerEmoji').textContent=current.emoji||'📖';
+ $('readerPageLabel').textContent='หน้า '+(page+1)+' · '+current.age;
+ $('readerTitle').textContent=current.title;$('readerText').textContent=pages[page];
+ var showStoryCaption=false;
+ var artCaption=$('readerArtCaption');
+ if(showStoryCaption){
+  // Use the exact page text the child reads below the illustration.
+  // This single source keeps the printed caption perfectly in sync.
+  artCaption.hidden=false;
+  artCaption.classList.remove('page-1','page-2','page-3','page-4');
+  artCaption.classList.add('page-'+(page+1));
+  $('readerArtCaptionTitle').hidden=page!==0;
+  $('readerArtCaptionTitle').textContent=page===0?current.title:'';
+  $('readerArtCaptionText').textContent=pages[page]||'';
+  readerWrap.classList.add('kw-story-captioned');
+ }
+ $('readerLesson').hidden=page!==total-1;
+ $('readerLesson').textContent='💡 ข้อคิด: '+current.lesson+'\n\nชวนทำต่อ: '+current.activity;
+ $('readerPrev').disabled=page===0;$('readerPrev').style.opacity=page===0?'.45':'1';
+ $('readerNext').textContent=page===total-1?'จบเรื่องนี้ ✨':'อ่านหน้าถัดไป ➜'
+ $('readerFavorite').textContent=favs().includes(current.id)?'♥':'♡';
+ drawStoryQuestion();
+}
+function open(id){current=stories.find(function(s){return s.id===id});if(!current)return;page=0;questionOrder=null;questionAnswered=false;questionFeedback='';completionSent=false;$('storyReader').classList.add('open');document.body.style.overflow='hidden';draw()}
+function close(){if(window.speechSynthesis)window.speechSynthesis.cancel();$('storyReader').classList.remove('open');document.body.style.overflow=''}
+$('storySearch').addEventListener('input',function(){query=this.value;render()});
+$('storyRandom').addEventListener('click',function(){var f=favs(),r=readStories(),pool=stories.filter(function(s){return(age==='ทั้งหมด'||age==='รายการโปรด'||age==='อ่านแล้ว'||s.age===age)&&(age!=='รายการโปรด'||f.indexOf(s.id)>=0)&&(age!=='อ่านแล้ว'||r.indexOf(s.id)>=0)});if(!pool.length){age='ทั้งหมด';renderFilters();render();pool=stories;}open(pool[Math.floor(Math.random()*pool.length)].id)});
+$('readerClose').addEventListener('click',close);
+$('readerPrev').addEventListener('click',function(){if(page>0){page--;if(window.speechSynthesis)window.speechSynthesis.cancel();draw()}});
+$('readerNext').addEventListener('click',function(){if(page<((current.pages||[current.text]).length-1)){page++;if(window.speechSynthesis)window.speechSynthesis.cancel();draw()}else{markStoryCompleted();close()}});
+$('readerPlay').addEventListener('click',function(){if(current)speak((current.pages||[current.text])[page])});
+$('readerStop').addEventListener('click',function(){if(window.speechSynthesis)window.speechSynthesis.cancel()});
+window.speechSynthesis&&window.speechSynthesis.addEventListener('voiceschanged',refreshVoiceChoices);refreshVoiceChoices();$('readerVoiceSelect').addEventListener('change',function(){try{localStorage.setItem('kidwise.storyVoice',this.value)}catch(e){}});$('readerSlower').addEventListener('click',function(){rate=Math.max(.55,rate-.05)});
+$('readerFaster').addEventListener('click',function(){rate=Math.min(1.1,rate+.05)});
+$('readerFavorite').addEventListener('click',function(){if(!current)return;var a=favs(),i=a.indexOf(current.id);if(i>=0)a.splice(i,1);else a.push(current.id);save(a);draw()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('storyReader').classList.contains('open'))close();if($('storyReader').classList.contains('open')&&e.key==='ArrowRight')$('readerNext').click();if($('storyReader').classList.contains('open')&&e.key==='ArrowLeft')$('readerPrev').click()});
+renderFilters();render();
+if(stories.length!==30) $('storyCount').textContent='พบข้อมูลนิทาน '+stories.length+' เรื่อง (ควรมี 30 เรื่อง)';
+})();
+</script></body></html>
