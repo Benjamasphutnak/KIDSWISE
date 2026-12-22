@@ -55,6 +55,9 @@
 .lg-go { width: 100%; height: 58px; font-size: 21px; margin-top: 4px; transition: transform .1s; }
 .lg-go:active { transform: translateY(3px) scale(.99); }
 .lg-go[disabled] { opacity: .7; }
+.lg-consent { display:flex; gap:10px; align-items:flex-start; margin:12px 2px 0; font-size:14px; line-height:1.45; color:#2f4a44; }
+.lg-consent input { width:22px; height:22px; flex:none; margin:1px 0 0; accent-color:#36a843; }
+.lg-consent a { color:#1e7a3a; font-weight:600; }
 .lg-foot { position: relative; z-index: 4; margin: 14px 20px 26px; text-align: center; font-size: 13px; color: #44524e; line-height: 1.5; }
 .lg-kids { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: radial-gradient(120% 90px at 25% 100%, #8fd164 60%, transparent 61%), radial-gradient(120% 80px at 85% 100%, #a3dc76 60%, transparent 61%); z-index: 1; }
 .shake { animation: shake .4s; }
@@ -116,11 +119,12 @@
         <span class="lg-label" id="pin2Lbl">ยืนยันรหัสอีกครั้ง</span>
         <div class="pin" id="pin2"><input type="password" inputmode="numeric" maxlength="4" autocomplete="new-password" aria-labelledby="pin2Lbl"><span></span><span></span><span></span><span></span></div>
       </div>
+      <label id="consentWrap" class="lg-consent kw-hidden"><input type="checkbox" id="consent"><span>ฉันเป็นผู้ปกครอง และยอมรับ<a href="privacy.html" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัว</a> รวมถึงการเก็บข้อมูลของลูกเพื่อใช้ในแอป</span></label>
       <p class="lg-err" id="err" role="alert"></p>
       <button type="submit" class="kw-btn kw-btn-green lg-go" id="go">เข้าสู่ระบบ</button>
     </form>
   </section>
-  <p class="lg-foot">ลืมรหัส? ติดต่อผู้ดูแลแอปเพื่อรีเซ็ตรหัส<br>ข้อมูลของลูกเก็บในบัญชีของคุณ เข้าจากเครื่องไหนก็เห็นเหมือนกัน</p>
+  <p class="lg-foot">ลืมรหัส? ติดต่อผู้ดูแลแอปเพื่อรีเซ็ตรหัส · <a href="privacy.html" style="color:#1e7a3a">นโยบายความเป็นส่วนตัว</a><br>ข้อมูลของลูกเก็บในบัญชีของคุณ เข้าจากเครื่องไหนก็เห็นเหมือนกัน</p>
 </main>
 <script>
 (function () {
@@ -156,6 +160,7 @@
     $('tLogin').className = 'kw-seg' + (m === 'login' ? ' kw-seg-on' : ''); $('tLogin').setAttribute('aria-selected', m === 'login');
     $('tReg').className = 'kw-seg' + (m === 'reg' ? ' kw-seg-on' : ''); $('tReg').setAttribute('aria-selected', m === 'reg');
     $('pin2wrap').classList.toggle('kw-hidden', m !== 'reg');
+    $('consentWrap').classList.toggle('kw-hidden', m !== 'reg');
     $('pinLbl').textContent = m === 'reg' ? 'ตั้งรหัส 4 หลัก' : 'รหัส 4 หลัก';
     $('go').textContent = m === 'reg' ? 'สมัครและเริ่มใช้งาน' : 'เข้าสู่ระบบ';
     $('lgSub').textContent = m === 'reg' ? 'สมัครด้วยเบอร์โทร ใช้เวลาไม่ถึงนาที' : 'เข้าสู่ระบบเพื่อดูแลการเติบโตของลูก';
@@ -199,6 +204,7 @@
     if (mode === 'reg') {
       if (p2.get() !== pin) return fail('รหัส 2 ช่องไม่ตรงกัน', true);
       if (/^(\d)\1{3}$/.test(pin) || pin === '1234') return fail('รหัสนี้เดาง่ายไป ลองตัวเลขอื่น', true);
+      if (!$('consent').checked) return fail('กรุณาติ๊กยอมรับนโยบายความเป็นส่วนตัวก่อนสมัคร');
     }
     if (!navigator.onLine) return fail('ต้องต่ออินเทอร์เน็ตเพื่อเข้าสู่ระบบ');
     $('go').disabled = true; $('go').textContent = 'กำลังเข้าสู่ระบบ…';
