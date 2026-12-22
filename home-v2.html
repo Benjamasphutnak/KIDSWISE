@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<script>try{if(!JSON.parse(localStorage.getItem("kidwise.acct")||"null"))location.replace("login.html")}catch(e){}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#bfe9f6">
+<title>KIDWISE – หน้าหลัก (ดีไซน์ใหม่)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mitr:wght@500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#c6f2dd}
+body{font-family:Prompt,sans-serif;color:#1f5b49}
+.v2{position:relative;max-width:520px;margin:0 auto;min-height:100svh;padding-bottom:120px;background:linear-gradient(180deg,#bfe8f8 0,#cdf4e4 180px,#c4f5dc 55%,#b6edbd 100%)}
+.v2 img{display:block;max-width:100%}
+.hd{position:relative}.hd img{width:100%;height:auto}
+.hd a{position:absolute;top:2%;width:14%;height:34%;border-radius:50%}
+.hd .bell{right:17%}.hd .gear{right:3%}
+#bellDot{display:none!important}
+.card{margin:-4px 12px 0;background:#ffffffb3;border:2px solid #ffffffd9;border-radius:30px;box-shadow:0 6px 16px #3f9a7a26;padding:12px 14px;display:flex;align-items:center;gap:12px;position:relative}
+.card .ph{width:74px;height:74px;border-radius:50%;border:4px solid #7fd35a;object-fit:cover;flex:none;background:#fff}
+.card .nm{flex:1;min-width:0}
+.card .nm b{display:block;font:700 24px/1.2 Mitr,sans-serif;color:#1d6a52;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .nm div{font-size:13px;color:#3d7d68;margin-top:3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.card .nm .kw-chip{display:inline-block;padding:2px 12px;border-radius:14px;font:600 13px Mitr;background:#ffd3ea;color:#c0398a}
+.card .nm .kw-chip-boy{background:#cfe6ff;color:#2f6fb5}
+.card .pf{flex:none;text-decoration:none;font:600 15px Mitr;color:#1d6a52;background:#e6fbf3;border:2px solid #fff;border-radius:22px;padding:10px 14px;box-shadow:0 3px 8px #3f9a7a24}
+.box{margin:14px 12px 0;overflow:hidden;background:#ffffff8c;border:2px solid #ffffffcc;border-radius:30px;padding:12px 12px 14px;box-shadow:0 6px 16px #3f9a7a1f}
+.rh{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.rh .rib{width:60%;height:auto;margin:-18px 0 0 -14px;mix-blend-mode:multiply}
+.rh .pg{flex:1;text-align:center;font:600 13px Prompt;color:#2f6f5d}
+.rh .bar{height:12px;border-radius:8px;background:#d9efe6;margin-top:5px;overflow:hidden;box-shadow:inset 0 1px 3px #0002}
+.rh .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc94a,#ff9d2e);border-radius:8px;transition:width .3s}
+.rh .gift{width:52px;flex:none;mix-blend-mode:multiply}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tk{position:relative;border-radius:22px;padding:8px 6px 10px;text-align:center;cursor:pointer;border:2px solid #ffffffd0;box-shadow:0 3px 8px #3f9a7a1f;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-family:inherit}
+.tk:nth-child(1){background:#e9f9d6}.tk:nth-child(2){background:#ffefd9}.tk:nth-child(3){background:#ece5fb}
+.tk img{width:100%;height:84px;object-fit:contain;border-radius:14px}
+.tk span.t{font:600 13px/1.25 Mitr;color:#264f43;margin:4px 0 6px}
+.tk .ck{width:32px;height:32px;border-radius:9px;border:3px solid #b5bec2;background:#fff;display:grid;place-items:center}
+.tk.on .ck{background:#33b36b;border-color:#33b36b}
+.tk.on:after{content:"⭐";position:absolute;top:4px;right:6px;font-size:18px}
+.pr{position:relative}
+.pr .rib{width:62%;height:auto;margin:-18px 0 0 -14px;display:block;mix-blend-mode:multiply}
+.pr .row{display:flex;gap:8px;align-items:stretch;margin-top:6px}
+.pr .fam{width:50%;flex:none;margin:0;align-self:flex-end;border-radius:18px;mix-blend-mode:multiply}
+.pr .tl{flex:1;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;align-content:center}
+.pr .tl a{display:block}.pr .tl img{width:100%;height:auto;border-radius:14px}
+.nv{position:fixed;left:50%;transform:translateX(-50%);bottom:max(6px,env(safe-area-inset-bottom));width:min(100%,520px);padding:0 6px;z-index:20}
+.nv img{width:100%;height:auto;filter:drop-shadow(0 -2px 8px #2f8a6a33)}
+.nv a{position:absolute;top:6%;height:88%;width:19%}
+</style></head>
+<body data-page="index"><main class="v2">
+<div class="hd"><img src="assets/v2/header.jpg" alt="KIDWISE เข้าใจทุกวัย ใส่ใจทุกการเติบโต">
+<a class="bell" href="health.html" aria-label="การแจ้งเตือนสุขภาพ"></a><a class="gear" href="profile.html" aria-label="ตั้งค่า"></a></div>
+
+<section class="card"><img id="childPhoto" class="ph" src="assets/baby.png" alt="">
+<div class="nm"><b id="childName">นักผจญภัยตัวน้อย</b><div id="childAge"></div><small id="childHint" hidden></small></div>
+<a class="pf" href="profile.html">โปรไฟล์ ›</a><span id="bellDot" style="display:none"></span></section>
+
+<section class="box"><div class="rh"><img class="rib" src="assets/v2/rib-task.jpg" alt="ภารกิจวันนี้">
+<div class="pg"><span>ความคืบหน้า <b id="pgTxt">0/3</b></span><div class="bar"><i id="pgBar"></i></div></div>
+<img class="gift" src="assets/v2/gift.jpg" alt=""></div>
+<div class="tg" id="v2tasks"></div><div id="tasks" hidden></div></section>
+
+<section class="box pr"><div class="row"><img class="fam" src="assets/v2/family.jpg" alt="มุมคุณพ่อคุณแม่">
+<div class="tl"><a href="progress.html" aria-label="รายงานพัฒนาการ"><img src="assets/v2/t1.jpg" alt=""></a><a href="development.html" aria-label="ประเมินพัฒนาการ"><img src="assets/v2/t2.jpg" alt=""></a><a href="nutrition.html" aria-label="โภชนาการ"><img src="assets/v2/t3.jpg" alt=""></a><a href="health.html" aria-label="การนอนและสุขภาพ"><img src="assets/v2/t4.jpg" alt=""></a></div></div></section>
+
+<nav class="nv" aria-label="เมนูหลัก"><img src="assets/v2/nav.jpg" alt="">
+<a style="left:2%" href="home-v2.html" aria-label="หน้าหลัก"></a><a style="left:22%" href="development.html" aria-label="พัฒนาการ"></a><a style="left:41%" href="activities.html" aria-label="กิจกรรม"></a><a style="left:60%" href="notes.html" aria-label="บันทึก"></a><a style="left:79%" href="profile.html" aria-label="โปรไฟล์"></a></nav>
+</main>
+<script src="js/data.js?v=kidwise-v6"></script><script src="js/app.js?v=kidwise-v6"></script>
+<script>
+(function(){
+  var src=document.getElementById('tasks'),out=document.getElementById('v2tasks');
+  function draw(){
+    var rows=src.children,n=0,html='';
+    for(var i=0;i<rows.length;i++){
+      var img=rows[i].querySelector('img'),sp=rows[i].querySelector('span'),bt=rows[i].querySelector('button');
+      if(!bt)continue;var on=bt.getAttribute('aria-pressed')==='true';if(on)n++;
+      html+='<button type="button" class="tk'+(on?' on':'')+'" data-i="'+i+'" aria-pressed="'+on+'"><img src="'+(img?img.getAttribute('src'):'')+'" alt=""><span class="t"></span><span class="ck">'+(on?'<svg width="20" height="16" viewBox="0 0 26 22"><path d="M3 11l7 7L23 4" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>':'')+'</span></button>';
+    }
+    out.innerHTML=html;
+    var tk=out.querySelectorAll('.tk');
+    for(var j=0;j<tk.length;j++){var r=rows[+tk[j].getAttribute('data-i')];tk[j].querySelector('.t').textContent=r.querySelector('span').textContent;}
+    document.getElementById('pgTxt').textContent=n+'/'+(tk.length||3);
+    document.getElementById('pgBar').style.width=(tk.length?n/tk.length*100:0)+'%';
+  }
+  out.addEventListener('click',function(e){var b=e.target.closest('.tk');if(!b)return;var r=src.children[+b.getAttribute('data-i')];if(r)r.querySelector('button').click();});
+  new MutationObserver(draw).observe(src,{childList:true});draw();
+})();
+</script>
+</body></html>
