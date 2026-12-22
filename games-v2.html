@@ -25,19 +25,22 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 .card-memory .game-play{background:linear-gradient(180deg,#a67fe8,#7b49c9)!important;color:#fff!important}
 .game-play b{background:#fff!important;color:#f27d14!important;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;margin-left:6px;font-size:15px}
 .card-memory .game-play b{color:#7b49c9!important}
+.g2-back{top:10%!important;height:21%!important;width:7.4%!important}.g2-stars{top:9%!important;height:20%!important;right:2.6%!important;width:13.5%!important}
+.g3-card{grid-column:span 2;padding:0;border:0;background:none;border-radius:30px;line-height:0;cursor:pointer;box-shadow:0 8px 18px #3f8fb333;transition:transform .15s}
+.g3-card:active{transform:scale(.98)}.g3-card img{width:100%;height:auto;display:block;border-radius:30px}
+.games-grid{gap:12px}
 </style>
 </head>
 <body data-page="games"><main class="phone games-phone"><div class="games-shell">
-<header class="g2-banner"><img src="assets/banner.jpg" alt="สนามเด็กเล่น KIDWISE PLAY ZONE"><a class="g2-back" href="index.html" aria-label="กลับหน้าหลัก"></a><div class="g2-stars"><span>⭐</span><b id="starsTotal">0</b></div></header>
+<header class="g2-banner"><img src="assets/g3-banner.jpg" alt="สนามเด็กเล่น KIDWISE PLAY ZONE"><a class="g2-back" href="index.html" aria-label="กลับหน้าหลัก"></a><div class="g2-stars"><span>⭐</span><b id="starsTotal">0</b></div></header>
 <section class="games-child g2-child" id="childCard"><div class="games-child-avatar" id="childAvatar">🧒</div><div class="games-child-copy"><b id="childName">นักผจญภัยตัวน้อย</b><span id="childAge">พร้อมออกไปเล่นกันหรือยัง?</span></div><span class="games-sparkle">✨</span></section>
-<section class="g2-intro"><img src="assets/intro.jpg" alt="วันนี้อยากเล่นเกมไหนเอ่ย? เลือกเกมที่ชอบ แล้วมาเก็บดาวกันเลย"></section>
 <section class="games-grid" id="gameGrid" aria-label="เลือกเกม">
+<button type="button" class="g3-card" data-game="count" aria-label="นับผลไม้"><img src="assets/g3-count.jpg" alt=""></button>
+<button type="button" class="g3-card" data-game="letters" aria-label="ตามหาพยัญชนะ"><img src="assets/g3-letters.jpg" alt=""></button>
+<button type="button" class="g3-card" data-game="colors" aria-label="สนุกกับสีสัน"><img src="assets/g3-colors.jpg" alt=""></button>
+<button type="button" class="g3-card" data-game="shadows" aria-label="จับคู่เงา"><img src="assets/g3-shadows.jpg" alt=""></button>
 <button type="button" class="game-card card-picture" data-game="picture"><span class="game-card-art g2-art"><img src="assets/art-picture.jpg" alt=""></span><span class="game-card-title">แตะดูภาพ</span><span class="game-card-desc">รู้จักสัตว์และเสียงรอบตัว</span><span class="game-age">เหมาะกับวัย 0–2 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
 <button type="button" class="game-card card-memory" data-game="memory"><span class="game-card-art g2-art"><img src="assets/art-memory.jpg" alt=""></span><span class="game-card-title">จับคู่ภาพ</span><span class="game-card-desc">ฝึกความจำและการสังเกต</span><span class="game-age">เหมาะกับวัย 2–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-count" data-game="count"><span class="game-card-art">🍎 🍌 🍓</span><span class="game-card-title">นับผลไม้</span><span class="game-card-desc">ฝึกนับเลขตามวัย</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-letter" data-game="letters"><span class="game-card-art">ก 🐔 ข 🥚</span><span class="game-card-title">ตามหาพยัญชนะ</span><span class="game-card-desc">ทบทวน ก–ฮ ผ่านภาพ</span><span class="game-age">เหมาะกับวัย 4–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-color" data-game="colors"><span class="game-card-art">🔴 🟡 🔵</span><span class="game-card-title">สนุกกับสีสัน</span><span class="game-card-desc">ฝึกสังเกตและจำแนกสี</span><span class="game-age">เหมาะกับวัย 2–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-shadow" data-game="shadows"><span class="game-card-art">🐘 🐼 🦁</span><span class="game-card-title">จับคู่เงา</span><span class="game-card-desc">สังเกตรูปร่างและรายละเอียด</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
 <button type="button" class="game-card card-order" data-game="order"><span class="game-card-art">🔢 1️⃣ 2️⃣ 3️⃣</span><span class="game-card-title">เรียงตัวเลข</span><span class="game-card-desc">แตะเรียงจากน้อยไปมาก</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
 <button type="button" class="game-card card-shape" data-game="shapes"><span class="game-card-art">🔺 🟢 ⭐</span><span class="game-card-title">รู้จักรูปทรง</span><span class="game-card-desc">วงกลม สามเหลี่ยม สี่เหลี่ยม</span><span class="game-age">เหมาะกับวัย 2–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
 <button type="button" class="game-card card-missing" data-game="missing"><span class="game-card-art">🧸 🐰 🧩</span><span class="game-card-title">อะไรหายไป?</span><span class="game-card-desc">ฝึกสังเกตและจดจำภาพ</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
