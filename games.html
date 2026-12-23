@@ -41,6 +41,7 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 .g2-stars.g4-stars{position:static!important;width:auto!important;height:auto!important;padding:8px 14px;gap:6px}
 .g4-head{margin:0 -12px;line-height:0}.g4-head img{width:100%;height:auto;display:block}
 .g4-sq img{border-radius:10.5%/11.5%}
+.g6 img{border-radius:8%/9.5%}
 .g5 img{border-radius:8.5%/12.5%}
 .g5-note{margin:14px -2px 0;line-height:0}.g5-note img{width:100%;height:auto;border-radius:20px;display:block}
 </style>
@@ -76,9 +77,10 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 <button type="button" class="g3-card g5" data-game="direction" aria-label="นักผจญภัยเขาวงกต"><img src="g5-direction.jpg" alt="" loading="lazy"></button>
 <button type="button" class="g3-card g5" data-game="pattern" aria-label="จับแพตเทิร์นอัจฉริยะ"><img src="g5-pattern.jpg" alt="" loading="lazy"></button>
 <button type="button" class="g3-card g5" data-game="world" aria-label="รอบรู้โลกกว้าง"><img src="g5-world.jpg" alt="" loading="lazy"></button>
-<button type="button" class="game-card card-routine" data-game="routine"><span class="game-card-art">🪥 🛁 🛏️</span><span class="game-card-title">หนูน้อยกิจวัตรดี</span><span class="game-card-desc">เรียนรู้กิจวัตรประจำวัน</span><span class="game-age">เหมาะกับวัย 2–6 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-transport" data-game="transport"><span class="game-card-art">🚗 🚂 ✈️</span><span class="game-card-title">ยานพาหนะรอบตัว</span><span class="game-card-desc">รู้จักการเดินทางชนิดต่าง ๆ</span><span class="game-age">เหมาะกับวัย 2–6 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button><button type="button" class="game-card card-subtract" data-game="subtract"><span class="game-card-art">➖ 🍎</span><span class="game-card-title">ลบเลขพิชิตดาว</span><span class="game-card-desc">ฝึกคิดเลขและการลบ</span><span class="game-age">เหมาะกับวัย 6–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-times" data-game="times"><span class="game-card-art">✖️ 🔢</span><span class="game-card-title">แม่คูณมหาสนุก</span><span class="game-card-desc">ฝึกสูตรคูณแม่ 2–12</span><span class="game-age">เหมาะกับวัย 7–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
+<button type="button" class="g3-card g6" data-game="routine" aria-label="หนูน้อยกิจวัตรดี"><img src="g6-routine.jpg" alt="" loading="lazy"></button>
+<button type="button" class="g3-card g6" data-game="transport" aria-label="ยานพาหนะรอบตัว"><img src="g6-transport.jpg" alt="" loading="lazy"></button>
+<button type="button" class="g3-card g6" data-game="subtract" aria-label="ลบเลขพิชิตดาว"><img src="g6-subtract.jpg" alt="" loading="lazy"></button>
+<button type="button" class="g3-card g6" data-game="times" aria-label="แม่คูณมหาสนุก"><img src="g6-times.jpg" alt="" loading="lazy"></button>
 </section>
 <section class="games-stage" id="gameStage" hidden aria-live="polite"><div class="stage-toolbar"><button type="button" class="stage-back" data-action="back">← เกมทั้งหมด</button><span class="stage-stars">⭐ <b id="stageStars">0</b></span></div><div class="stage-title-row"><h2 id="stageTitle">เกมสนุก</h2><button type="button" class="stage-restart" data-action="restart">↻ เริ่มใหม่</button></div><div id="gameContent"></div></section>
 <div class="g5-note"><img src="g5-banner.jpg" alt="เล่นด้วยกัน อุ่นใจกว่า" loading="lazy"></div>
