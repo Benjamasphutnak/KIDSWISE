@@ -44,6 +44,41 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 .g6 img{border-radius:8%/9.5%}
 .g5 img{border-radius:8.5%/12.5%}
 .g5-note{margin:14px -2px 0;line-height:0}.g5-note img{width:100%;height:auto;border-radius:20px;display:block}
+
+/* ===== หน้าจอเล่นเกม แบบใหม่ ===== */
+#gameStage{position:relative;overflow:hidden;border:3px solid #fff;border-radius:30px;padding:14px 12px 150px;background:linear-gradient(180deg,#bfe7f8 0%,#dcf4fb 50%,#bfeaa0 100%)}
+#gameStage>*{position:relative;z-index:1}
+#gameStage::before,#gameStage::after{content:"";position:absolute;bottom:0;width:44%;height:130px;z-index:0;background-size:cover;background-position:center bottom;pointer-events:none;opacity:.95}
+#gameStage::before{left:0;background-image:url(kid-boy.jpg);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent),linear-gradient(180deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 55%,transparent),linear-gradient(180deg,transparent,#000 45%);mask-composite:intersect}
+#gameStage::after{right:0;background-image:url(kid-girl.jpg);-webkit-mask-image:linear-gradient(270deg,#000 55%,transparent),linear-gradient(180deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 55%,transparent),linear-gradient(180deg,transparent,#000 45%);mask-composite:intersect}
+#gameStage .game-progress{height:12px;border-radius:8px;background:#ffffffb0;overflow:hidden}#gameStage .game-progress span{display:block;height:100%;background:linear-gradient(90deg,#7ed957,#3fb34f)}
+#gameStage .stage-back{min-height:42px;padding:6px 16px;border:3px solid #fff;border-radius:22px;background:linear-gradient(180deg,#d9f9cf,#a9e68f);box-shadow:0 4px 0 #78bf5c,0 6px 10px #3d7a2c33;color:#216b2c;font:700 15px Mitr,sans-serif}
+#gameStage .stage-stars{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:4px 16px;border-radius:22px;background:linear-gradient(180deg,#fff9e0,#ffe9a6);box-shadow:0 4px 0 #e5c566,0 6px 10px #a8852a33;font:700 18px Mitr,sans-serif;color:#5b3d0b}
+#gameStage .stage-title-row{flex-direction:column;align-items:center;gap:10px;margin:14px 0 12px}
+#gameStage .stage-title-row h2{width:100%;box-sizing:border-box;text-align:center;padding:10px 16px 12px;border:4px solid #8a4b16;border-radius:26px;background:linear-gradient(180deg,#f7b457,#d98427);box-shadow:inset 0 3px 0 #ffd48e,0 5px 0 #8a4b16;color:#fff;font:700 clamp(22px,7vw,32px) Mitr,sans-serif;text-shadow:-2px -2px 0 #8a4b16,2px -2px 0 #8a4b16,-2px 2px 0 #8a4b16,2px 2px 0 #8a4b16,0 4px 0 #8a4b16}
+#gameStage .stage-restart{align-self:flex-end;margin-top:-4px;min-height:38px;padding:5px 16px;border:3px solid #fff;border-radius:20px;background:linear-gradient(180deg,#d9f9cf,#a9e68f);box-shadow:0 4px 0 #78bf5c;color:#216b2c;font:700 14px Mitr,sans-serif}
+#gameStage .game-instruction{display:block;text-align:center;padding:9px 14px;border:2px dashed #b8cfe0;border-radius:22px;background:#ffffffe6;color:#2a3f78;font:600 15px Mitr,sans-serif}
+#gameStage .letter-clue,#gameStage .color-target,#gameStage .count-fruits,#gameStage .category-question{border:3px dashed #f2cf5c;border-radius:26px;background:#fff8df}
+#gameStage .answer-btn{border:3px solid #fff;border-radius:22px;color:#fff;text-shadow:0 2px 0 #0003;font-weight:700;box-shadow:0 5px 0 #0003,0 8px 12px #0002;min-height:68px}
+#gameStage .answer-grid .answer-btn:nth-child(3n+1){background:linear-gradient(180deg,#5cc8ff,#2a8fe0)}
+#gameStage .answer-grid .answer-btn:nth-child(3n+2){background:linear-gradient(180deg,#ff8fc2,#ee4f99)}
+#gameStage .answer-grid .answer-btn:nth-child(3n){background:linear-gradient(180deg,#ffd54a,#f2a516)}
+#gameStage .letter-options .answer-btn{color:#24185f;text-shadow:none}
+#gameStage .letter-options .answer-btn:nth-child(4n+1){background:linear-gradient(180deg,#ffd0e4,#ff9fc8)}
+#gameStage .letter-options .answer-btn:nth-child(4n+2){background:linear-gradient(180deg,#fff0a0,#ffd54a)}
+#gameStage .letter-options .answer-btn:nth-child(4n+3){background:linear-gradient(180deg,#c7e8ff,#8ccdf5)}
+#gameStage .letter-options .answer-btn:nth-child(4n){background:linear-gradient(180deg,#e2d0ff,#bf9cf5)}
+#gameStage .color-option{border:3px solid #fff;border-radius:22px;color:#1f2f6b;font-size:19px;box-shadow:0 4px 0 #0002}
+#gameStage .color-options .color-option:nth-child(1){background:linear-gradient(180deg,#d6f8cf,#a8e89b)}
+#gameStage .color-options .color-option:nth-child(2){background:linear-gradient(180deg,#eadbff,#c8a8f5)}
+#gameStage .color-options .color-option:nth-child(3){background:linear-gradient(180deg,#fff2b0,#ffdc5e)}
+#gameStage .color-options .color-option:nth-child(4){background:linear-gradient(180deg,#ffd2e1,#ff9fbf)}
+#gameStage .color-dot{width:34px;height:34px}
+#gameStage .game-feedback{margin:12px auto 0;max-width:92%;text-align:center;padding:9px 14px;border:2px dashed #f2a2c4;border-radius:22px;background:#ffe9f3f2;color:#8b2a58;font:600 15px Mitr,sans-serif}
+#gameStage .memory-card{border:3px dashed #ffffffcc;border-radius:22px;background:linear-gradient(180deg,#58d6a6,#2bb384);box-shadow:0 5px 0 #1d8d68,0 8px 12px #0002}
+#gameStage .memory-card.revealed,#gameStage .memory-card.matched{background:linear-gradient(180deg,#fffbe6,#ffe9a8);border-style:solid}
+#gameStage .picture-card{border:3px solid #fff;border-radius:22px}
+#gameStage .game-result{border:3px dashed #f2cf5c;border-radius:26px;background:#fff8df}
 </style>
 </head>
 <body data-page="games"><main class="phone games-phone"><div class="games-shell">
