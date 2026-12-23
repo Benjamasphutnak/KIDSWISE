@@ -46,7 +46,7 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 .g5-note{margin:14px -2px 0;line-height:0}.g5-note img{width:100%;height:auto;border-radius:20px;display:block}
 
 /* ===== หน้าจอเล่นเกม แบบใหม่ ===== */
-#gameStage{position:relative;overflow:hidden;border:3px solid #fff;border-radius:30px;padding:14px 12px 150px;background:linear-gradient(180deg,#bfe7f8 0%,#dcf4fb 50%,#bfeaa0 100%)}
+#gameStage{position:relative;overflow:hidden;border:3px solid #fff;border-radius:30px;padding:14px 12px 90px;background:linear-gradient(180deg,#bfe7f8 0%,#dcf4fb 50%,#bfeaa0 100%)}
 #gameStage>*{position:relative;z-index:1}
 #gameStage::before,#gameStage::after{content:"";position:absolute;bottom:0;width:44%;height:130px;z-index:0;background-size:cover;background-position:center bottom;pointer-events:none;opacity:.95}
 #gameStage::before{left:0;background-image:url(kid-boy.jpg);-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent),linear-gradient(180deg,transparent,#000 45%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 55%,transparent),linear-gradient(180deg,transparent,#000 45%);mask-composite:intersect}
@@ -79,6 +79,21 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 #gameStage .memory-card.revealed,#gameStage .memory-card.matched{background:linear-gradient(180deg,#fffbe6,#ffe9a8);border-style:solid}
 #gameStage .picture-card{border:3px solid #fff;border-radius:22px}
 #gameStage .game-result{border:3px dashed #f2cf5c;border-radius:26px;background:#fff8df}
+
+#gameStage.has-art{padding-top:0;padding-left:0;padding-right:0}
+#gameStage.has-art .stage-toolbar,#gameStage.has-art .stage-title-row h2{display:none}
+#gameStage.has-art .stage-title-row{margin:6px 12px 8px}
+#gameStage.has-art #gameContent{margin:0 12px}
+#gameStage.has-art.forest{background:linear-gradient(180deg,#8fd47f 0%,#c4ecaa 60%,#a9e07f 100%)}
+#kh{display:none;position:relative;line-height:0;-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+#gameStage.has-art #kh{display:block}
+#kh img{width:100%;height:auto;display:block}
+#kh button{position:absolute;background:none;border:0;padding:0;cursor:pointer;border-radius:22px}
+#kh .ks{position:absolute;display:flex;align-items:center;justify-content:center;font:700 clamp(15px,5vw,24px) Mitr,sans-serif;color:#4a3410;line-height:1;pointer-events:none}
+#kf{display:none;position:absolute;left:0;right:0;bottom:0;line-height:0;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(0deg,#000 55%,transparent);mask-image:linear-gradient(0deg,#000 55%,transparent)}
+#gameStage.has-art #kf{display:block}
+#kf img{width:100%;height:auto;display:block}
+#gameStage.has-art::before,#gameStage.has-art::after{display:none}
 </style>
 </head>
 <body data-page="games"><main class="phone games-phone"><div class="games-shell">
@@ -117,7 +132,7 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 <button type="button" class="g3-card g6" data-game="subtract" aria-label="ลบเลขพิชิตดาว"><img src="g6-subtract.jpg" alt="" loading="lazy"></button>
 <button type="button" class="g3-card g6" data-game="times" aria-label="แม่คูณมหาสนุก"><img src="g6-times.jpg" alt="" loading="lazy"></button>
 </section>
-<section class="games-stage" id="gameStage" hidden aria-live="polite"><div class="stage-toolbar"><button type="button" class="stage-back" data-action="back">← เกมทั้งหมด</button><span class="stage-stars">⭐ <b id="stageStars">0</b></span></div><div class="stage-title-row"><h2 id="stageTitle">เกมสนุก</h2><button type="button" class="stage-restart" data-action="restart">↻ เริ่มใหม่</button></div><div id="gameContent"></div></section>
+<section class="games-stage" id="gameStage" hidden aria-live="polite"><div id="kh"><img id="khImg" alt=""><button type="button" id="khBack" data-action="back" aria-label="เกมทั้งหมด"></button><span class="ks" id="khStar"></span></div><div class="stage-toolbar"><button type="button" class="stage-back" data-action="back">← เกมทั้งหมด</button><span class="stage-stars">⭐ <b id="stageStars">0</b></span></div><div class="stage-title-row"><h2 id="stageTitle">เกมสนุก</h2><button type="button" class="stage-restart" data-action="restart">↻ เริ่มใหม่</button></div><div id="gameContent"></div></section>
 <div class="g5-note"><img src="g5-banner.jpg" alt="เล่นด้วยกัน อุ่นใจกว่า" loading="lazy"></div>
 <nav id="kw-nav" class="kw-nav kw-nav-sticky" aria-label="เมนูด้านล่าง"></nav></div></main>
 <script src="js/data.js?v=kidwise-v5"></script><script src="js/app.js?v=kidwise-v5"></script><script src="js/games.js?v=2"></script><div id="gIntro" role="dialog" aria-label="เริ่มเกม"><div class="gi-wrap" id="giWrap"><img id="giImg" alt="เริ่มเล่นเกม"><a class="gi-h gi-back" id="giBack" aria-label="ย้อนกลับ"></a><a class="gi-h gi-snd" id="giSnd" aria-label="เสียง"></a><a class="gi-h gi-home" href="index.html" aria-label="หน้าหลัก"></a></div></div>
@@ -136,6 +151,25 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
     var b=document.querySelector('.g3-card[data-game="'+cur+'"]');hide();
     if(b){go=true;try{b.click();}finally{go=false;}}
   });
+})();
+</script>
+<script>
+(function(){
+  var C={"colors": {"t": "สนุกกับสีสัน", "b": [2.28, 9.09, 18.23, 51.52], "s": [89.84, 12.12, 7.81, 45.45], "r": 9.3091, "fr": 6.8267}, "letters": {"t": "ตามหาพยัญชนะ", "b": [2.28, 10.0, 16.6, 53.33], "s": [90.82, 13.33, 7.16, 50.0], "r": 10.24, "fr": 6.8267}, "count": {"t": "นับผลไม้", "b": [1.32, 19.05, 17.11, 51.19], "s": [89.71, 14.88, 8.07, 53.57], "r": 9.9524, "fr": 8.0773}, "shapes": {"t": "รู้จักรูปทรง", "b": [1.95, 5.49, 17.58, 45.05], "s": [91.15, 5.49, 6.51, 43.96], "r": 8.4396, "fr": 6.8267}, "order": {"t": "เรียงตัวเลข", "b": [2.6, 8.82, 17.9, 52.94], "s": [90.49, 11.76, 6.51, 47.06], "r": 9.0353, "fr": 6.8267}, "memory": {"t": "จับคู่ภาพ", "b": [2.93, 15.15, 18.55, 54.55], "s": [89.84, 12.12, 7.16, 60.61], "r": 9.3091, "fr": 6.8267}, "picture": {"t": "แตะดูภาพ", "b": [4.88, 23.33, 18.23, 53.33], "s": [89.19, 23.33, 5.86, 50.0], "r": 10.24, "fr": 6.8267}};
+  var st=document.getElementById('gameStage'),ti=document.getElementById('stageTitle'),img=document.getElementById('khImg'),
+      bk=document.getElementById('khBack'),sp=document.getElementById('khStar'),stars=document.getElementById('stageStars'),
+      kf=document.createElement('div');kf.id='kf';kf.innerHTML='<img alt="">';st.appendChild(kf);
+  function pos(el,b){el.style.left=b[0]+'%';el.style.top=b[1]+'%';el.style.width=b[2]+'%';el.style.height=b[3]+'%';}
+  function apply(){
+    var t=ti.textContent,id=null;for(var k in C){if(C[k].t===t){id=k;break;}}
+    if(!id||st.hidden){st.classList.remove('has-art','forest');return;}
+    img.src='kh-'+id+'.jpg';kf.firstChild.src='kf-'+id+'.jpg';
+    pos(bk,C[id].b);pos(sp,C[id].s);sp.textContent=stars.textContent;
+    st.classList.add('has-art');st.classList.toggle('forest',id==='letters'||id==='count');
+  }
+  new MutationObserver(apply).observe(ti,{childList:true,characterData:true,subtree:true});
+  new MutationObserver(apply).observe(st,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(function(){sp.textContent=stars.textContent;}).observe(stars,{childList:true,characterData:true,subtree:true});
 })();
 </script>
 </body></html>
