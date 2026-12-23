@@ -29,20 +29,33 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 .g3-card{grid-column:auto;min-width:0;padding:0;border:0;background:none;border-radius:30px;line-height:0;cursor:pointer;box-shadow:0 8px 18px #3f8fb333;transition:transform .15s}
 .g3-card:active{transform:scale(.98)}.g3-card img{width:100%;height:auto;display:block;border-radius:30px}
 .games-grid{gap:12px}
+#gIntro{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,#bfe7f8,#d9f5ef);display:none;align-items:center;justify-content:center;padding:10px}
+#gIntro.on{display:flex}
+#gIntro .gi-wrap{position:relative;width:min(100%,768px);line-height:0;border-radius:26px;overflow:hidden;box-shadow:0 10px 30px #2f7fa544;cursor:pointer}
+#gIntro img{width:100%;height:auto;display:block}
+#gIntro .gi-h{position:absolute;top:4%;height:14%;border-radius:50%;cursor:pointer}
+#gIntro .gi-back{left:2.6%;width:9.5%}#gIntro .gi-snd{right:13%;width:9.5%}#gIntro .gi-home{right:2.6%;width:9.5%}
+.g4-top{display:flex;align-items:center;gap:10px;margin:-13px -12px 0;padding:12px 14px 8px;background:#bfe7f8}
+.g4-back{width:42px;height:42px;border-radius:14px;background:#fff;color:#1b6a4d;display:grid;place-items:center;font:700 28px/1 Mitr,sans-serif;text-decoration:none;box-shadow:0 3px 8px #0002}
+.g4-title{flex:1;font:600 20px Mitr,sans-serif;color:#1b6a4d}
+.g2-stars.g4-stars{position:static!important;width:auto!important;height:auto!important;padding:8px 14px;gap:6px}
+.g4-head{margin:0 -12px;line-height:0}.g4-head img{width:100%;height:auto;display:block}
+.g4-sq img{border-radius:10.5%/11.5%}
 </style>
 </head>
 <body data-page="games"><main class="phone games-phone"><div class="games-shell">
-<header class="g2-banner"><img src="g3-banner.jpg" alt="สนามเด็กเล่น KIDWISE PLAY ZONE"><a class="g2-back" href="index.html" aria-label="กลับหน้าหลัก"></a><div class="g2-stars"><span>⭐</span><b id="starsTotal">0</b></div></header>
+<header class="g4-top"><a class="g4-back" href="index.html" aria-label="กลับหน้าหลัก">‹</a><span class="g4-title">สนามเด็กเล่น</span><div class="g2-stars g4-stars"><span>⭐</span><b id="starsTotal">0</b></div></header>
+<div class="g4-head"><img src="g4-head.jpg" alt="เกมฝึกทักษะ เล่นสนุก ฝึกสมอง เสริมพัฒนาการ"></div>
 <section class="games-child g2-child" id="childCard"><div class="games-child-avatar" id="childAvatar">🧒</div><div class="games-child-copy"><b id="childName">นักผจญภัยตัวน้อย</b><span id="childAge">พร้อมออกไปเล่นกันหรือยัง?</span></div><span class="games-sparkle">✨</span></section>
 <section class="games-grid" id="gameGrid" aria-label="เลือกเกม">
-<button type="button" class="g3-card" data-game="count" aria-label="นับผลไม้"><img src="g3-count.jpg" alt=""></button>
-<button type="button" class="g3-card" data-game="letters" aria-label="ตามหาพยัญชนะ"><img src="g3-letters.jpg" alt=""></button>
-<button type="button" class="g3-card" data-game="colors" aria-label="สนุกกับสีสัน"><img src="g3-colors.jpg" alt=""></button>
-<button type="button" class="g3-card" data-game="shadows" aria-label="จับคู่เงา"><img src="g3-shadows.jpg" alt=""></button>
-<button type="button" class="game-card card-picture" data-game="picture"><span class="game-card-art g2-art"><img src="assets/art-picture.jpg" alt=""></span><span class="game-card-title">แตะดูภาพ</span><span class="game-card-desc">รู้จักสัตว์และเสียงรอบตัว</span><span class="game-age">เหมาะกับวัย 0–2 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-memory" data-game="memory"><span class="game-card-art g2-art"><img src="assets/art-memory.jpg" alt=""></span><span class="game-card-title">จับคู่ภาพ</span><span class="game-card-desc">ฝึกความจำและการสังเกต</span><span class="game-age">เหมาะกับวัย 2–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-order" data-game="order"><span class="game-card-art">🔢 1️⃣ 2️⃣ 3️⃣</span><span class="game-card-title">เรียงตัวเลข</span><span class="game-card-desc">แตะเรียงจากน้อยไปมาก</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
-<button type="button" class="game-card card-shape" data-game="shapes"><span class="game-card-art">🔺 🟢 ⭐</span><span class="game-card-title">รู้จักรูปทรง</span><span class="game-card-desc">วงกลม สามเหลี่ยม สี่เหลี่ยม</span><span class="game-age">เหมาะกับวัย 2–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
+<button type="button" class="g3-card g4-sq" data-game="picture" aria-label="แตะดูภาพ"><img src="g4-picture.jpg" alt=""></button>
+<button type="button" class="g3-card g4-sq" data-game="memory" aria-label="จับคู่ภาพ"><img src="g4-memory.jpg" alt=""></button>
+<button type="button" class="g3-card g4-sq" data-game="order" aria-label="เรียงตัวเลข"><img src="g4-order.jpg" alt=""></button>
+<button type="button" class="g3-card g4-sq" data-game="shapes" aria-label="รู้จักรูปทรง"><img src="g4-shapes.jpg" alt=""></button>
+<button type="button" class="g3-card" data-intro="1" data-game="count" aria-label="นับผลไม้"><img src="g3-count.jpg" alt=""></button>
+<button type="button" class="g3-card" data-intro="1" data-game="letters" aria-label="ตามหาพยัญชนะ"><img src="g3-letters.jpg" alt=""></button>
+<button type="button" class="g3-card" data-intro="1" data-game="colors" aria-label="สนุกกับสีสัน"><img src="g3-colors.jpg" alt=""></button>
+<button type="button" class="g3-card" data-intro="1" data-game="shadows" aria-label="จับคู่เงา"><img src="g3-shadows.jpg" alt=""></button>
 <button type="button" class="game-card card-missing" data-game="missing"><span class="game-card-art">🧸 🐰 🧩</span><span class="game-card-title">อะไรหายไป?</span><span class="game-card-desc">ฝึกสังเกตและจดจำภาพ</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
 <button type="button" class="game-card card-category" data-game="groups"><span class="game-card-art">🐶 🍎 🚗</span><span class="game-card-title">แยกหมวดหมู่</span><span class="game-card-desc">แยกสัตว์ ผลไม้ ยานพาหนะ และอุปกรณ์การเรียน</span><span class="game-age">เหมาะกับวัย 3–10 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
 <button type="button" class="game-card card-english" data-game="english"><span class="game-card-art">🔤 A a B b</span><span class="game-card-title">ผจญภัย A–Z</span><span class="game-card-desc">จับคู่ตัวอักษรภาษาอังกฤษ</span><span class="game-age">เหมาะกับวัย 4–6 ปี</span><span class="game-play">เล่นเลย <b>➜</b></span></button>
@@ -65,4 +78,22 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 <section class="games-stage" id="gameStage" hidden aria-live="polite"><div class="stage-toolbar"><button type="button" class="stage-back" data-action="back">← เกมทั้งหมด</button><span class="stage-stars">⭐ <b id="stageStars">0</b></span></div><div class="stage-title-row"><h2 id="stageTitle">เกมสนุก</h2><button type="button" class="stage-restart" data-action="restart">↻ เริ่มใหม่</button></div><div id="gameContent"></div></section>
 <aside class="games-parent-note"><span>💚</span><p><b>เล่นด้วยกัน อุ่นใจกว่า</b><br>สำหรับเด็กเล็ก ควรมีคุณพ่อคุณแม่ช่วยชวนเล่น พูดคุย และพักสายตาเป็นระยะ</p></aside>
 <nav id="kw-nav" class="kw-nav kw-nav-sticky" aria-label="เมนูด้านล่าง"></nav></div></main>
-<script src="js/data.js?v=kidwise-v5"></script><script src="js/app.js?v=kidwise-v5"></script><script src="js/games.js?v=2"></script></body></html>
+<script src="js/data.js?v=kidwise-v5"></script><script src="js/app.js?v=kidwise-v5"></script><script src="js/games.js?v=2"></script><div id="gIntro" role="dialog" aria-label="เริ่มเกม"><div class="gi-wrap" id="giWrap"><img id="giImg" alt="เริ่มเล่นเกม"><a class="gi-h gi-back" id="giBack" aria-label="ย้อนกลับ"></a><a class="gi-h gi-snd" id="giSnd" aria-label="เสียง"></a><a class="gi-h gi-home" href="index.html" aria-label="หน้าหลัก"></a></div></div>
+<script>
+(function(){
+  var box=document.getElementById('gIntro'),img=document.getElementById('giImg'),cur=null,go=false;
+  function show(g){cur=g;img.src='g3-intro-'+g+'.jpg';box.classList.add('on');}
+  function hide(){box.classList.remove('on');}
+  document.addEventListener('click',function(e){
+    if(go)return;var b=e.target.closest&&e.target.closest('.g3-card[data-intro]');if(!b)return;
+    e.stopImmediatePropagation();e.preventDefault();show(b.getAttribute('data-game'));
+  },true);
+  document.getElementById('giBack').addEventListener('click',function(e){e.stopPropagation();hide();});
+  document.getElementById('giSnd').addEventListener('click',function(e){e.stopPropagation();});
+  document.getElementById('giWrap').addEventListener('click',function(){
+    var b=document.querySelector('.g3-card[data-game="'+cur+'"]');hide();
+    if(b){go=true;try{b.click();}finally{go=false;}}
+  });
+})();
+</script>
+</body></html>
