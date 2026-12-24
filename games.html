@@ -94,6 +94,11 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 #gameStage.has-art #kf{display:block}
 #kf img{width:100%;height:auto;display:block}
 #gameStage.has-art::before,#gameStage.has-art::after{display:none}
+.g2-child .games-child-avatar.has-img{width:84px!important;height:84px!important;padding:0;border:0!important;border-radius:24px;overflow:hidden;background:none}
+.g2-child .games-child-avatar.has-img img{width:100%;height:100%;object-fit:cover;display:block}
+.g2-child .games-child-copy b{color:#0b6b3f!important;font-size:27px!important}
+.g2-child .games-child-copy span{color:#7a7a7a;font-size:14px}
+.g2-child .games-sparkle{font-size:34px}
 </style>
 </head>
 <body data-page="games"><main class="phone games-phone"><div class="games-shell">
@@ -170,6 +175,20 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
   new MutationObserver(apply).observe(ti,{childList:true,characterData:true,subtree:true});
   new MutationObserver(apply).observe(st,{attributes:true,attributeFilter:['hidden']});
   new MutationObserver(function(){sp.textContent=stars.textContent;}).observe(stars,{childList:true,characterData:true,subtree:true});
+})();
+</script>
+<script>
+(function(){
+  var av=document.getElementById('childAvatar'),ag=document.getElementById('childAge'),busy=false;
+  function fix(){
+    if(busy)return;busy=true;
+    if(av.textContent.indexOf('\uD83D\uDC67')===0){av.textContent='';av.classList.add('has-img');var i=document.createElement('img');i.src='child-girl.jpg';i.alt='';av.appendChild(i);}
+    else if(av.querySelector('img')===null&&av.textContent){av.classList.remove('has-img');}
+    var t=ag.textContent;if(t.indexOf('อายุ')===0&&t.indexOf('มาเล่น')<0){ag.textContent=t+' \u00B7 มาเล่นและเรียนรู้กันนะ';}
+    busy=false;
+  }
+  var o={childList:true,characterData:true,subtree:true};
+  new MutationObserver(fix).observe(av,o);new MutationObserver(fix).observe(ag,o);fix();
 })();
 </script>
 </body></html>
