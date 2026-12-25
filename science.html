@@ -51,15 +51,22 @@ body{margin:0;min-height:100vh;padding:18px 14px 46px;background:radial-gradient
 .foot{text-align:center;color:#8aa99b;font-size:11px;margin-top:23px}
 @media(max-width:430px){body{padding:13px 11px 35px}.hero{min-height:245px;padding:22px 17px;border-radius:29px}.hero .emoji{margin:43px 0 0 0;font-size:68px}.hero h1{font-size:29px}.hero p{font-size:12px;max-width:250px}.topics{gap:10px}.topic{min-height:150px;padding:14px 12px;border-radius:23px}.topic .ico{width:52px;height:52px;font-size:27px}.topic h3{font-size:15px}.section{font-size:19px;margin-top:23px}.quiz{padding:17px;border-radius:25px}.question{font-size:18px}.fact{padding-left:58px}}
 @media(max-width:350px){.hero .emoji{font-size:54px}.hero h1{font-size:25px}.topic p{font-size:10px}}
+.sci-hero{position:relative;line-height:0;margin:-18px -14px 4px;-webkit-mask-image:linear-gradient(180deg,#000 94%,transparent);mask-image:linear-gradient(180deg,#000 94%,transparent)}
+.sci-hero img{width:100%;height:auto;display:block}
+.sci-back{position:absolute;left:3%;top:1.5%;width:21%;height:10%;border-radius:20px}
+.topic.topic-img{grid-column:1/-1;min-height:0;padding:0;border:0;background:none!important;box-shadow:none;line-height:0;overflow:visible}
+.topic.topic-img:after{display:none}
+.topic.topic-img img{width:100%;height:auto;display:block;border-radius:6.5%/17%;box-shadow:0 9px 19px #609b7b22}
+.topic:nth-child(3){background:linear-gradient(145deg,#c8e7ff,#a8d2ff)}
+@media(max-width:430px){.sci-hero{margin:-13px -11px 4px}}
+@media(min-width:760px){.sci-hero{margin:-18px auto 4px;max-width:760px;border-radius:30px;overflow:hidden}}
 </style>
 </head>
 <body><main class="wrap">
-<a class="back" href="index.html">← กลับหน้า KIDWISE</a>
-<section class="hero"><span class="emoji">🔬🐸</span><div class="eyebrow">KIDWISE · LITTLE SCIENTISTS</div><h1>โลกวิทยาศาสตร์<br>ตัวน้อย</h1><p>มาสำรวจธรรมชาติ สัตว์ พืช โลก และอวกาศ พร้อมตอบคำถามสนุก ๆ เพื่อค้นพบสิ่งใหม่รอบตัวเรา!</p></section>
-<h2 class="section">🌱 วันนี้เราเรียนรู้อะไรได้บ้าง?</h2>
+<div class="sci-hero"><img src="sci-hero.jpg" alt="โลกวิทยาศาสตร์ตัวน้อย มาสำรวจธรรมชาติ สัตว์ พืช โลก และอวกาศ วันนี้เราเรียนรู้อะไรได้บ้าง"><a class="sci-back" href="index.html" aria-label="กลับหน้า KIDWISE"></a></div>
 <section class="topics">
-<article class="topic"><div class="ico">🌿</div><h3>พืชและธรรมชาติ</h3><p>ต้นไม้ต้องการน้ำ แสงแดด และอากาศเพื่อเติบโต</p></article>
-<article class="topic"><div class="ico">🐾</div><h3>โลกของสัตว์</h3><p>สัตว์แต่ละชนิดมีลักษณะและที่อยู่อาศัยต่างกัน</p></article>
+<article class="topic topic-img"><img src="sci-plants.jpg" alt="พืชและธรรมชาติ ต้นไม้ต้องการน้ำ แสงแดด และอากาศเพื่อเติบโต"></article>
+<article class="topic topic-img"><img src="sci-animals.jpg" alt="โลกของสัตว์ สัตว์แต่ละชนิดมีลักษณะและที่อยู่อาศัยต่างกัน"></article>
 <article class="topic"><div class="ico">🌍</div><h3>โลกของเรา</h3><p>เรียนรู้ดิน น้ำ อากาศ และสิ่งแวดล้อมใกล้ตัว</p></article>
 <article class="topic"><div class="ico">🌙</div><h3>ท้องฟ้าและอวกาศ</h3><p>ดวงอาทิตย์ให้แสงสว่าง ส่วนดวงจันทร์โคจรรอบโลก</p></article>
 </section>
