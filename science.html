@@ -61,6 +61,20 @@ body{margin:0;min-height:100vh;padding:18px 14px 46px;background:radial-gradient
 @media(min-width:560px){.topic.topic-img{grid-column:auto}}
 @media(max-width:430px){.sci-hero{margin:-13px -11px 4px}}
 @media(min-width:760px){.sci-hero{margin:-18px auto 4px;max-width:760px;border-radius:30px;overflow:hidden}}
+.sq{position:relative;margin-top:22px;padding:6px 0 26px;border-radius:34px;background:linear-gradient(180deg,#bfe6f8 0%,#d9f1fa 40%,#bfe99c 100%);overflow:hidden}
+.sq:before,.sq:after{content:"";position:absolute;top:0;width:21%;aspect-ratio:1/1;background-size:cover;background-position:top;z-index:2;pointer-events:none}
+.sq:before{left:0;background-image:url(sci-girl.jpg);-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(180deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 62%,transparent),linear-gradient(180deg,#000 62%,transparent);mask-composite:intersect;top:8px}
+.sq:after{right:0;background-image:url(sci-boy.jpg);-webkit-mask-image:linear-gradient(270deg,#000 62%,transparent),linear-gradient(180deg,#000 62%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(270deg,#000 62%,transparent),linear-gradient(180deg,#000 62%,transparent);mask-composite:intersect;top:8px}
+.sq-title{display:block;width:56%;height:auto;margin:10px auto 0;position:relative;z-index:1}
+.sq .quiz{margin:46px 12px 0;padding:16px 16px 20px;border-radius:30px;background:#ffffffee;position:relative;z-index:1}
+.sq .progress{height:11px;background:#d8e6f2}
+.sq .bar{background:linear-gradient(90deg,#43c24d,#8fdc5a)}
+.sq .question{padding:11px 16px;border-radius:24px;background:linear-gradient(90deg,#e3f7d1,#f0fbe6);color:#1c3d78;font-size:18px}
+.sq .answer{border:3px solid #a9d3f2;border-radius:30px;background:#eef8fe;color:#1c2f6b;font:700 16px Mitr,sans-serif;min-height:56px}
+.sq .answer:before{flex:0 0 38px;height:38px;border-radius:50%;color:#fff;font:700 18px Mitr,sans-serif;background:#1db8a8}
+.sq .answer:nth-child(1):before{background:#22a63a}
+.sq .answer:nth-child(1){border-color:#6fcf5a;background:#eefbe2}
+.sq .quiz-top span:last-child{background:#fff3c4}
 </style>
 </head>
 <body><main class="wrap">
@@ -68,10 +82,10 @@ body{margin:0;min-height:100vh;padding:18px 14px 46px;background:radial-gradient
 <section class="topics">
 <article class="topic topic-img"><img src="sci-plants.jpg" alt="พืชและธรรมชาติ ต้นไม้ต้องการน้ำ แสงแดด และอากาศเพื่อเติบโต"></article>
 <article class="topic topic-img"><img src="sci-animals.jpg" alt="โลกของสัตว์ สัตว์แต่ละชนิดมีลักษณะและที่อยู่อาศัยต่างกัน"></article>
-<article class="topic"><div class="ico">🌍</div><h3>โลกของเรา</h3><p>เรียนรู้ดิน น้ำ อากาศ และสิ่งแวดล้อมใกล้ตัว</p></article>
-<article class="topic"><div class="ico">🌙</div><h3>ท้องฟ้าและอวกาศ</h3><p>ดวงอาทิตย์ให้แสงสว่าง ส่วนดวงจันทร์โคจรรอบโลก</p></article>
+<article class="topic topic-img"><img src="sci-world.jpg" alt="โลกของเรา เรียนรู้ดิน น้ำ อากาศ และสิ่งแวดล้อมใกล้ตัว"></article>
+<article class="topic topic-img"><img src="sci-sky.jpg" alt="ท้องฟ้าและอวกาศ ดวงอาทิตย์ให้แสงสว่าง ส่วนดวงจันทร์โคจรรอบโลก"></article>
 </section>
-<h2 class="section">⭐ นักสำรวจตัวน้อย ลองตอบดู!</h2>
+<div class="sq"><img class="sq-title" src="sci-qtitle.jpg" alt="โลกวิทยาศาสตร์ตัวน้อย ลองตอบดู">
 <section class="quiz" aria-live="polite">
 <div class="quiz-top"><span id="counter">คำถาม 1 จาก 5</span><span id="score">ดาวที่ได้ ⭐ 0</span></div>
 <div class="progress"><div class="bar" id="bar"></div></div>
@@ -79,7 +93,7 @@ body{margin:0;min-height:100vh;padding:18px 14px 46px;background:radial-gradient
 <div class="answers" id="answers"></div>
 <div class="feedback" id="feedback"></div>
 <button class="next" id="next">ข้อต่อไป ➜</button>
-</section>
+</section></div>
 <aside class="fact"><b>🧪 ภารกิจนักวิทยาศาสตร์ที่บ้าน</b><br>ลองสังเกตเมล็ดถั่วที่วางบนสำลีชื้นทุกวัน แล้ววาดภาพการเปลี่ยนแปลง ขอให้ผู้ใหญ่ช่วยดูแลและทำกิจกรรมด้วยกันนะ</aside>
 <p class="foot">KIDWISE · เรียนรู้ด้วยความสงสัย สนุกกับการค้นพบ 💚</p>
 </main>
@@ -93,7 +107,7 @@ const quiz=[
 ];
 let index=0,score=0,answered=false;
 const $=id=>document.getElementById(id);
-function render(){answered=false;const item=quiz[index];$("counter").textContent="คำถาม "+(index+1)+" จาก "+quiz.length;$("score").textContent="ดาวที่ได้ ⭐ "+score;$("bar").style.width=(index/quiz.length*100)+"%";$("question").textContent=item.q;$("feedback").textContent="";$("next").style.display="none";$("next").textContent=index===quiz.length-1?"ดูผลการเรียนรู้ ✨":"ข้อต่อไป ➜";$("answers").innerHTML="";item.a.forEach((choice,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=["A. ","B. ","C. "][i]+choice;btn.addEventListener("click",()=>choose(i));$("answers").appendChild(btn)})}
+function render(){answered=false;const item=quiz[index];$("counter").textContent="คำถาม "+(index+1)+" จาก "+quiz.length;$("score").textContent="ดาวที่ได้ ⭐ "+score;$("bar").style.width=(index/quiz.length*100)+"%";$("question").textContent=item.q;$("feedback").textContent="";$("next").style.display="none";$("next").textContent=index===quiz.length-1?"ดูผลการเรียนรู้ ✨":"ข้อต่อไป ➜";$("answers").innerHTML="";item.a.forEach((choice,i)=>{const btn=document.createElement("button");btn.className="answer";btn.textContent=choice;btn.addEventListener("click",()=>choose(i));$("answers").appendChild(btn)})}
 function choose(i){if(answered)return;answered=true;const item=quiz[index];document.querySelectorAll(".answer").forEach((btn,j)=>{btn.disabled=true;if(j===item.c){btn.style.borderColor="#7bd4af";btn.style.background="#eafff3"}if(j===i&&i!==item.c){btn.style.borderColor="#f5b2a2";btn.style.background="#fff1ed"}});if(i===item.c){score++;$("feedback").textContent="เก่งมาก! ได้รับ 1 ดาว ⭐ "+item.why;$("feedback").style.color="#29936f"}else{$("feedback").textContent="ลองเรียนรู้กันนะ 💡 "+item.why;$("feedback").style.color="#c77b48"}$("score").textContent="ดาวที่ได้ ⭐ "+score;$("bar").style.width=((index+1)/quiz.length*100)+"%";$("next").style.display="inline-block"}
 $("next").addEventListener("click",()=>{if(index<quiz.length-1){index++;render()}else{$("question").textContent="ยอดเยี่ยมนักสำรวจ! 🌟";$("answers").innerHTML="";$("feedback").textContent="หนูได้ "+score+" จาก "+quiz.length+" ดาว ลองเล่นอีกครั้งเพื่อเรียนรู้เพิ่มนะ";$("next").textContent="เล่นอีกครั้ง ↻";$("next").style.display="inline-block";$("next").onclick=()=>{index=0;score=0;$("next").onclick=null;render()}}});
 render();
