@@ -99,6 +99,12 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
 .g2-child .games-child-copy b{color:#0b6b3f!important;font-size:27px!important}
 .g2-child .games-child-copy span{color:#7a7a7a;font-size:14px}
 .g2-child .games-sparkle{font-size:34px}
+.picture-card[data-action="picture"]{position:relative;overflow:hidden;padding:0 0 8px;border:3px solid #fff;border-radius:26px;background:linear-gradient(180deg,#fdf4da,#fbebc6);box-shadow:0 5px 0 #e3d1a6,0 8px 12px #0001}
+.picture-card[data-action="picture"] b{display:block;line-height:0;font-size:0}
+.picture-card[data-action="picture"] b img{width:100%;height:auto;display:block}
+.picture-card[data-action="picture"] span{display:block;width:78%;margin:-6px auto 0;position:relative;padding:5px 8px;border-radius:20px;background:#ffc8dc;color:#5b2a14;font:700 15px Mitr,sans-serif}
+.picture-card[data-action="picture"].active span{background:#ffe27a}
+.picture-card[data-action="picture"].active{border-color:#ffb347}
 </style>
 </head>
 <body data-page="games"><main class="phone games-phone"><div class="games-shell">
@@ -189,6 +195,18 @@ body[data-page="games"]{background:linear-gradient(180deg,#bfe7f8 0,#d3f3ec 260p
   }
   var o={childList:true,characterData:true,subtree:true};
   new MutationObserver(fix).observe(av,o);new MutationObserver(fix).observe(ag,o);fix();
+})();
+</script>
+<script>
+(function(){
+  var gc=document.getElementById('gameContent');
+  function fix(){
+    gc.querySelectorAll('.picture-card[data-action="picture"]').forEach(function(c){
+      var b=c.querySelector('b');if(!b||b.querySelector('img'))return;
+      var i=c.getAttribute('data-index');b.textContent='';var m=document.createElement('img');m.src='pic-'+i+'.jpg';m.alt='';b.appendChild(m);
+    });
+  }
+  new MutationObserver(fix).observe(gc,{childList:true,subtree:true});fix();
 })();
 </script>
 </body></html>

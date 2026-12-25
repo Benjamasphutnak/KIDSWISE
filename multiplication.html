@@ -16,9 +16,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&amp;family=Prompt:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css?v=kidwise-v5">
 <link rel="stylesheet" href="css/multiplication.css">
+<style>
+.mul-hero2{position:relative;line-height:0;background:#e3f4f8;-webkit-mask-image:linear-gradient(180deg,#000 96%,transparent);mask-image:linear-gradient(180deg,#000 96%,transparent)}
+.mul-hero2 img{width:100%;height:auto;display:block}
+.mul-hero2 a{position:absolute;display:block;border-radius:22px;-webkit-tap-highlight-color:transparent}
+.mul-header,.mul-welcome,.mul-learning-path{display:none!important}
+html{scroll-behavior:smooth}
+.mul-shell{border-top-left-radius:0!important;border-top-right-radius:0!important;margin-top:-6px;position:relative}
+</style>
 </head>
 <body data-page="multiplication">
 <main class="phone">
+<div class="mul-hero2"><img src="mul-hero.jpg" alt="ห้องเรียนสูตรคูณ ผจญภัยในโลกสูตรคูณ แม่สูตรคูณ 1-24"><a href="index.html" aria-label="กลับ" style="left:4.29%;top:1.45%;width:7.20%;height:13.98%"></a><a href="#stepPick" aria-label="เลือกแม่สูตรคูณ" style="left:8.21%;top:67.71%;width:25.25%;height:29.88%"></a><a href="#stepLearn" aria-label="ดูและท่อง" style="left:37.56%;top:67.71%;width:24.94%;height:29.88%"></a><a href="#stepQuiz" aria-label="ลองทำโจทย์" style="left:66.60%;top:67.71%;width:25.25%;height:29.88%"></a></div>
 <div class="mul-shell">
   <header class="mul-header">
     <a class="mul-back kw-back" href="menu.html" aria-label="กลับเมนูหลัก">‹</a>
@@ -63,7 +72,7 @@
     <p class="mul-speech-status" id="mulSpeechStatus" aria-live="polite">เสียงอ่านภาษาไทยจากอุปกรณ์ของคุณ</p>
   </section>
 
-  <section class="mul-section mul-picker-section">
+  <section class="mul-section mul-picker-section" id="stepPick">
     <div class="mul-section-title">
       <div class="mul-section-icon">🎯</div>
       <div><span class="mul-section-kicker">STEP 1 · CHOOSE</span><h2>เลือกแม่สูตรคูณ</h2><p>มีให้ฝึกทั้งหมด 24 แม่</p></div>
@@ -73,7 +82,7 @@
     <div class="mul-picker-note"><span>🚀</span><span><b>พร้อมท้าทายขึ้นอีกนิดไหม?</b><small>แม่ 13–24 สำหรับฝึกทักษะที่ยากขึ้น</small></span></div>
   </section>
 
-  <section class="mul-section mul-learn-section">
+  <section class="mul-section mul-learn-section" id="stepLearn">
     <div class="mul-section-title">
       <div class="mul-section-icon icon-yellow">📖</div>
       <div><span class="mul-section-kicker">STEP 2 · LEARN</span><h2 id="mulTableTitle">สูตรคูณแม่ 1</h2><p>แตะโจทย์เพื่อดูภาพและฟังเสียงอ่าน</p></div>
@@ -112,7 +121,7 @@
     <p class="mul-video-tip">เลือกแม่ 1–12 หรือ 13–24 เพื่อเปลี่ยนคลิปให้ตรงกับช่วงที่กำลังฝึก</p>
   </section>
 
-  <section class="mul-quiz-section">
+  <section class="mul-quiz-section" id="stepQuiz">
     <div class="mul-quiz-heading">
       <div><span class="mul-section-kicker">STEP 4 · YOUR TURN</span><h2>🎮 สนามฝึกสมอง</h2><p>ตอบคำถาม 10 ข้อ เก็บดาวกันเถอะ!</p></div>
       <div class="mul-quiz-mascot" aria-hidden="true">🚀</div>
